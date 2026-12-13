@@ -1,0 +1,13 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.local
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# External cloned skill repo (embedded .git)
+ai-studio-skill/

@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #efe9df;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  #root {
+    min-height: 100%;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #1f3b28;
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif);
+}
+
+.font-mono-readout {
+  font-family: var(--font-mono);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Crisp, tight shadow so active drinks feel grounded without bleeding onto the white arch */
+.drink-shadow-active {
+  filter: drop-shadow(0 4px 8px rgba(24, 14, 6, 0.14));
+}
+
+.drink-shadow-side {
+  filter: drop-shadow(0 18px 20px rgba(24, 14, 6, 0.24));
+}
+
+.botanical-shadow {
+  filter: drop-shadow(0 14px 18px rgba(20, 10, 4, 0.28));
+}
+
+/* Scalloped / postage-stamp polaroid print border matching Macha's scrapbook album */
+.album-print {
+  position: relative;
+  background: #ffffff;
+  padding: 9px;
+  box-shadow:
+    0 2px 6px rgba(31, 59, 40, 0.08),
+    0 14px 28px -12px rgba(26, 23, 20, 0.2);
+  border-radius: 3px;
+}
+
+.album-print::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 6px 0, transparent 3.5px, #ffffff 3.8px),
+    radial-gradient(circle at 6px 100%, transparent 3.5px, #ffffff 3.8px);
+  background-size: 12px 50%;
+  background-repeat: repeat-x;
+  background-position: top, bottom;
+  opacity: 0.72;
+  z-index: -1;
+}
+
+/* Brass / olive pushpin at top center of each pinned photo */
+.album-pin {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #c8b86a 0%, #8a8345 65%, #4a4d26 100%);
+  box-shadow: 0 2px 4px rgba(20, 20, 12, 0.35);
+  z-index: 10;
+  pointer-events: none;
+}
