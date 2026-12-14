@@ -14,12 +14,14 @@ export interface DrinkItem {
   /** Primary hero radial gradient stops */
   bgCenter: string;
   bgEdge: string;
-  /** Soft outer presentation tint (optional subtle glow) */
+  /** Subtle per-drink ambient aura behind the center cup on the unified espresso stage */
+  haloGlow: string;
+  /** Drink title accent color on warm cream #FAF6EE */
   accentText: string;
   botanical: 'beans' | 'spices' | 'both';
 }
 
-export const MACHAS_WHATSAPP = '919676498396';
+export const MACHAS_WHATSAPP = '918897705522';
 
 export const DRINKS: DrinkItem[] = [
   {
@@ -34,9 +36,10 @@ export const DRINKS: DrinkItem[] = [
     image: '/assets/cup.png',
     imageScale: 1.06,
     imageOffsetY: -6,
-    bgCenter: '#F2A94B',
-    bgEdge: '#C76F1B',
-    accentText: '#7C3F08',
+    bgCenter: '#6E4E2E',
+    bgEdge: '#3B2415',
+    haloGlow: 'rgba(232, 188, 108, 0.42)',
+    accentText: '#8F5A34',
     botanical: 'beans',
   },
   {
@@ -51,9 +54,10 @@ export const DRINKS: DrinkItem[] = [
     image: '/assets/iced-matcha.png',
     imageScale: 0.95,
     imageOffsetY: 4,
-    bgCenter: '#78A862',
-    bgEdge: '#3F6A34',
-    accentText: '#1F3B28',
+    bgCenter: '#6E4E2E',
+    bgEdge: '#3B2415',
+    haloGlow: 'rgba(170, 194, 136, 0.34)',
+    accentText: '#4A5D3B',
     botanical: 'spices',
   },
   {
@@ -68,9 +72,10 @@ export const DRINKS: DrinkItem[] = [
     image: '/assets/cold-brew.png',
     imageScale: 0.98,
     imageOffsetY: 12,
-    bgCenter: '#A6603C',
-    bgEdge: '#5E2D16',
-    accentText: '#4A2210',
+    bgCenter: '#6E4E2E',
+    bgEdge: '#3B2415',
+    haloGlow: 'rgba(216, 166, 104, 0.38)',
+    accentText: '#6E3F1D',
     botanical: 'beans',
   },
   {
@@ -85,9 +90,10 @@ export const DRINKS: DrinkItem[] = [
     image: '/assets/kaapi-brass.png',
     imageScale: 0.88,
     imageOffsetY: 18,
-    bgCenter: '#E27A64',
-    bgEdge: '#A43E2D',
-    accentText: '#6E2318',
+    bgCenter: '#6E4E2E',
+    bgEdge: '#3B2415',
+    haloGlow: 'rgba(230, 180, 104, 0.42)',
+    accentText: '#844624',
     botanical: 'both',
   },
 ];

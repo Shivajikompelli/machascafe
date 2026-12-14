@@ -12,7 +12,7 @@
   body {
     margin: 0;
     padding: 0;
-    background-color: #efe9df;
+    background-color: #efe2c6;
     font-family: var(--font-sans);
     overflow-x: clip;
   }
@@ -24,9 +24,37 @@
   button:focus-visible,
   a:focus-visible,
   input:focus-visible {
-    outline: 2px solid #1f3b28;
+    outline: 2px solid #8f5a34;
     outline-offset: 3px;
   }
+}
+
+/* Unified Macha's Light Coffee-Beige & Goldish Theme Surfaces */
+.bg-theme-gold {
+  background: radial-gradient(
+    ellipse 84% 76% at 50% 40%,
+    #efe2c6 0%,
+    #dec69e 52%,
+    #c6a26e 100%
+  );
+}
+
+.bg-theme-sand {
+  background: radial-gradient(
+    ellipse 92% 82% at 50% 24%,
+    #f2e5cb 0%,
+    #e2cba2 58%,
+    #d1b280 100%
+  );
+}
+
+.bg-theme-champagne {
+  background: linear-gradient(180deg, #f6ecda 0%, #efe2c6 100%);
+}
+
+/* Subtle editorial photo grade: lifts contrast & warmth on real café photography */
+.cafe-photo-grade {
+  filter: contrast(1.06) saturate(1.1) brightness(1.02);
 }
 
 .font-display {

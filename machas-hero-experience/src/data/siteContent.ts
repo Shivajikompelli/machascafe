@@ -17,6 +17,9 @@ export interface CourtyardSpot {
   subtitle: string;
   image: string;
   span?: string;
+  objectPosition?: string;
+  mood?: string;
+  note?: string;
 }
 
 export interface ReviewItem {
@@ -159,26 +162,71 @@ export const COURTYARD_SPOTS: CourtyardSpot[] = [
   {
     id: 'pergolas',
     title: 'Bamboo Pergolas',
-    subtitle: 'Open-Air Evening Glow',
-    image: '/assets/dishes/courtyard-pergola.jpg',
+    subtitle: 'Woven pendant lamps & warm evening string lights',
+    image: '/assets/cafe/15.jpeg',
+    objectPosition: '50% 66%',
+    mood: 'After Dusk',
   },
   {
-    id: 'palm-courtyard',
-    title: 'Palm Courtyard',
-    subtitle: 'Breezy Al-Fresco Tables',
-    image: '/assets/dishes/courtyard-real.jpg',
+    id: 'sunset-booth',
+    title: "Macha's Sunset Booth",
+    subtitle: 'Corner lounge against the signature bamboo wall',
+    image: '/assets/cafe/6.jpeg',
+    objectPosition: '50% 72%',
+    mood: 'Golden Hour',
   },
   {
     id: 'starlit-entrance',
-    title: 'Starlit Entrance',
-    subtitle: 'Beside Star Zudio',
-    image: '/assets/dishes/courtyard-stairs.jpg',
+    title: 'Starlit 1st-Floor Entrance',
+    subtitle: 'Glowing palm signpost & lit archway beside Star Zudio',
+    image: '/assets/cafe/14.jpeg',
+    objectPosition: '50% 62%',
+    mood: 'Arrival',
+  },
+  {
+    id: 'bamboo-canopy',
+    title: 'Sunlit Bamboo Canopy',
+    subtitle: 'Shaded pergola seating catching the golden sky',
+    image: '/assets/cafe/1.jpeg',
+    objectPosition: '50% 58%',
+    mood: 'Golden Hour',
+    note: 'Hand-lashed bamboo rafters filter the late-afternoon Hyderabad sun while woven cane shades sway above quiet two-tops.',
+  },
+  {
+    id: 'al-fresco-row',
+    title: 'Al-Fresco Booth Row',
+    subtitle: 'Breezy open-air tables lined with potted palms',
+    image: '/assets/cafe/10.jpeg',
+    objectPosition: '50% 72%',
+    mood: 'Open Air',
+    note: 'Semi-private bamboo cubbies framed in greenery—made for long catch-ups, iced matcha, and unhurried evening plates.',
+  },
+  {
+    id: 'lit-stairway',
+    title: 'Archway & Palm Stairs',
+    subtitle: 'Warm step lighting welcoming evening guests upstairs',
+    image: '/assets/cafe/13.jpeg',
+    objectPosition: '50% 54%',
+    mood: 'After Dusk',
+    note: 'Step off Sagar Ring Road through our illuminated mint-wood arch and palm-lined stairs straight into the open-air terrace.',
   },
   {
     id: 'indoor-lounge',
-    title: 'Indoor Lounge',
-    subtitle: 'Calm Sunlit Corner',
-    image: '/assets/dishes/courtyard-lounge.jpg',
+    title: 'Indoor Cane Lounge',
+    subtitle: 'Air-conditioned timber tables & botanical arch walls',
+    image: '/assets/cafe/17.jpeg',
+    objectPosition: '50% 70%',
+    mood: 'Indoor Calm',
+    note: 'Cool, quiet indoor seating with natural cane benches, warm rope pendants, and soft backlit botanical panels.',
+  },
+  {
+    id: 'indoor-bar-view',
+    title: 'Evening Lounge Seating',
+    subtitle: 'Quiet booths for slow coffee & long conversations',
+    image: '/assets/cafe/16.jpeg',
+    objectPosition: '50% 68%',
+    mood: 'Indoor Calm',
+    note: 'Tucked beside the bar counter for remote work afternoons, birthday dinners, and cozy late-evening desserts.',
   },
 ];
 

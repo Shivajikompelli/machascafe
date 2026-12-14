@@ -397,8 +397,8 @@ const DietDot: React.FC<{ diet: DietType }> = ({ diet }) => {
 const PageSheet: React.FC<{ page: BookPage; side: 'left' | 'right' }> = ({ page, side }) => {
   if (page.isClosingPage) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-between bg-[#FCF9F2] px-6 py-6 text-center sm:px-8">
-        <span className="font-mono-readout text-[9px] uppercase tracking-[0.22em] text-[#181512]/45">
+      <div className="flex h-full w-full flex-col items-center justify-between bg-[#FAF6EE] px-6 py-6 text-center sm:px-8">
+        <span className="font-mono-readout text-[9px] uppercase tracking-[0.22em] text-[#4A2E1B]/50">
           Saroornagar · Hyderabad
         </span>
 
@@ -408,15 +408,15 @@ const PageSheet: React.FC<{ page: BookPage; side: 'left' | 'right' }> = ({ page,
             alt="Macha's Coffee & Kitchen original logo"
             className="h-24 w-24 object-contain opacity-95 mix-blend-multiply sm:h-28 sm:w-28"
           />
-          <h3 className="font-serif-accent mt-4 text-2xl font-medium text-[#1F3B28] sm:text-3xl">
+          <h3 className="font-serif-accent mt-4 text-2xl font-medium text-[#4A2E1B] sm:text-3xl">
             Every sip, unhurried.
           </h3>
-          <p className="mt-2.5 max-w-xs text-xs leading-relaxed text-[#181512]/70">
+          <p className="mt-2.5 max-w-xs text-xs leading-relaxed text-[#2C1B10]/70">
             Thank you for dining with us. Everything on these pages is cooked fresh to order in our
             open-air courtyard beside Star Zudio, Sagar Ring Road.
           </p>
 
-          <div className="mt-5 w-full max-w-[240px] overflow-hidden rounded-[2px] bg-[#DFD7C8] p-1.5 ring-1 ring-[#181512]/10">
+          <div className="mt-5 w-full max-w-[240px] overflow-hidden rounded-[2px] bg-[#C9B393]/40 p-1.5 ring-1 ring-[#4A2E1B]/12">
             <img
               src="/assets/dishes/courtyard-pergola.jpg"
               alt="Macha's open-air courtyard at night"
@@ -425,7 +425,7 @@ const PageSheet: React.FC<{ page: BookPage; side: 'left' | 'right' }> = ({ page,
           </div>
         </div>
 
-        <div className="flex w-full items-center justify-between border-t border-[#181512]/12 pt-2.5 font-mono-readout text-[9px] uppercase tracking-[0.18em] text-[#181512]/50">
+        <div className="flex w-full items-center justify-between border-t border-[#4A2E1B]/15 pt-2.5 font-mono-readout text-[9px] uppercase tracking-[0.18em] text-[#4A2E1B]/55">
           <span>Open 10 AM – 10:30 PM</span>
           <span>p. {page.pageNumber}</span>
         </div>
@@ -434,58 +434,58 @@ const PageSheet: React.FC<{ page: BookPage; side: 'left' | 'right' }> = ({ page,
   }
 
   return (
-    <div className="flex h-full w-full flex-col justify-between overflow-hidden bg-[#FCF9F2] px-5 py-4 sm:px-8 sm:py-4.5">
+    <div className="flex h-full w-full flex-col justify-between overflow-hidden bg-[#FAF6EE] px-4 py-3 sm:px-8 sm:py-4.5">
       <div className="min-h-0 flex-1 overflow-y-auto no-scrollbar">
         {/* Running Page Header */}
-        <div className="flex items-baseline justify-between border-b border-[#181512]/15 pb-1.5">
+        <div className="flex items-baseline justify-between border-b border-[#4A2E1B]/18 pb-1 sm:pb-1.5">
           <div className="min-w-0 pr-2">
-            <p className="font-mono-readout text-[9px] font-semibold uppercase tracking-[0.2em] text-[#1F3B28]">
+            <p className="font-mono-readout text-[8.5px] font-semibold uppercase tracking-[0.2em] text-[#8F5A34] sm:text-[9px]">
               {page.eyebrow}
             </p>
-            <h3 className="font-serif-accent mt-0.5 truncate text-xl font-semibold leading-tight text-[#181512] sm:text-2xl">
+            <h3 className="font-serif-accent mt-0.5 truncate text-lg font-semibold leading-tight text-[#2C1B10] sm:text-2xl">
               {page.title}
             </h3>
           </div>
-          <span className="font-mono-readout shrink-0 text-[10px] font-medium tabular-nums text-[#181512]/45">
+          <span className="font-mono-readout shrink-0 text-[9.5px] font-medium tabular-nums text-[#4A2E1B]/50 sm:text-[10px]">
             p. {page.pageNumber}
           </span>
         </div>
 
         {/* Optional Editorial Inset Photo on lighter right pages */}
         {page.photo && (
-          <figure className="mt-3 overflow-hidden rounded-[2px] bg-[#EFE9DD] p-1 ring-1 ring-[#181512]/8">
+          <figure className="mt-3 overflow-hidden rounded-[2px] bg-[#EAE0D0] p-1 ring-1 ring-[#4A2E1B]/10">
             <img
               src={page.photo.src}
               alt={page.photo.caption}
               className="aspect-[24/9] w-full object-cover"
             />
-            <figcaption className="font-mono-readout px-1 pt-1 text-[9px] uppercase tracking-[0.16em] text-[#181512]/55">
+            <figcaption className="font-mono-readout px-1 pt-1 text-[9px] uppercase tracking-[0.16em] text-[#4A2E1B]/65">
               {page.photo.caption}
             </figcaption>
           </figure>
         )}
 
         {/* Dish Sections (Zero Prices) */}
-        <div className="mt-2.5 space-y-2.5">
+        <div className="mt-2 space-y-2 sm:mt-2.5 sm:space-y-2.5">
           {page.sections.map((section) => (
             <div key={section.heading}>
-              <h4 className="font-mono-readout border-b border-dashed border-[#181512]/15 pb-0.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#1F3B28]">
+              <h4 className="font-mono-readout border-b border-dashed border-[#4A2E1B]/18 pb-0.5 text-[8.5px] font-semibold uppercase tracking-[0.2em] text-[#8F5A34] sm:text-[9px]">
                 {section.heading}
               </h4>
               <ul className="mt-0.5">
                 {section.items.map((dish) => (
                   <li
                     key={`${section.heading}-${dish.name}`}
-                    className="flex items-center justify-between gap-2 border-b border-[#181512]/6 py-[4px] last:border-b-0"
+                    className="flex items-center justify-between gap-2 border-b border-[#4A2E1B]/8 py-[2.5px] last:border-b-0 sm:py-[4px]"
                   >
                     <div className="flex min-w-0 items-center gap-2">
                       <DietDot diet={dish.diet} />
-                      <span className="truncate text-[13px] font-semibold leading-tight text-[#181512]">
+                      <span className="truncate text-[12px] font-semibold leading-tight text-[#2C1B10] sm:text-[13px]">
                         {dish.name}
                       </span>
                     </div>
                     {dish.highlight && (
-                      <span className="font-serif-accent shrink-0 text-[10.5px] italic text-[#1F3B28]">
+                      <span className="font-serif-accent shrink-0 text-[10px] italic text-[#8F5A34] sm:text-[10.5px]">
                         {dish.highlight}
                       </span>
                     )}
@@ -499,7 +499,7 @@ const PageSheet: React.FC<{ page: BookPage; side: 'left' | 'right' }> = ({ page,
 
       {/* Subtle Page Footer */}
       <div
-        className={`mt-2.5 flex shrink-0 items-center border-t border-[#181512]/10 pt-2 font-mono-readout text-[9px] uppercase tracking-[0.18em] text-[#181512]/40 ${
+        className={`mt-2.5 flex shrink-0 items-center border-t border-[#4A2E1B]/12 pt-2 font-mono-readout text-[9px] uppercase tracking-[0.18em] text-[#4A2E1B]/45 ${
           side === 'left' ? 'justify-between' : 'justify-end'
         }`}
       >
@@ -653,29 +653,29 @@ export const MenuSection: React.FC = () => {
     <section
       id="menu"
       aria-labelledby="menu-heading"
-      className="flex flex-col justify-center border-t border-[#181512]/12 bg-[#EAE3D5] px-4 pb-8 pt-16 text-[#181512] sm:px-8 lg:min-h-[100svh] lg:pb-6 lg:pt-16"
+      className="bg-theme-sand flex min-h-[100svh] flex-col justify-center border-t border-[#8F5A34]/18 px-3 pb-3 pt-4 text-[#2C1B10] sm:px-8 sm:pb-4 sm:pt-14 lg:pb-4 lg:pt-14"
     >
       <div className="mx-auto flex w-full max-w-[1220px] flex-col">
         {/* -------- COMPACT TOP BOOK BAR: TITLE + SEARCH -------- */}
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-3">
           <div>
-            <p className="font-mono-readout flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1F3B28]">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#1F3B28]" />
+            <p className="font-mono-readout flex items-center gap-2 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#8F5A34] sm:text-[10px]">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#4A2E1B]" />
               {isMobileBook
                 ? `Interactive Menu Book · Page ${FLAT_PAGES[activeMobileIdx].page.pageNumber} / 13`
                 : `Interactive Menu Book · Spread 0${displaySpreadIdx + 1} / 0${BOOK_SPREADS.length}`}
             </p>
             <h2
               id="menu-heading"
-              className="font-serif-accent mt-0.5 text-2xl font-medium leading-tight tracking-[-0.02em] text-[#181512] sm:text-3xl"
+              className="font-serif-accent mt-0.5 text-xl font-medium leading-tight tracking-[-0.02em] text-[#2C1B10] sm:text-3xl"
             >
-              Macha&apos;s <em className="font-normal italic text-[#1F3B28]">Menu Book.</em>
+              Macha&apos;s <em className="font-normal italic text-[#8F5A34]">Menu Book.</em>
             </h2>
           </div>
 
           <div className="relative w-full sm:w-56">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#181512]/45"
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#4A2E1B]/50"
               aria-hidden="true"
             />
             <input
@@ -684,14 +684,14 @@ export const MenuSection: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search 100+ dishes..."
               aria-label="Search menu book"
-              className="w-full rounded-full border border-[#181512]/14 bg-[#FCF9F2] py-1.5 pl-9 pr-8 text-xs font-medium text-[#181512] outline-none transition placeholder:text-[#181512]/45 focus:border-[#1F3B28]"
+              className="w-full rounded-full border border-[#4A2E1B]/18 bg-[#FAF6EE] py-1 pl-9 pr-8 text-xs font-medium text-[#2C1B10] outline-none transition placeholder:text-[#4A2E1B]/45 focus:border-[#4A2E1B] sm:py-1.5"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer p-0.5 text-[#181512]/50 hover:text-[#181512]"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer p-0.5 text-[#4A2E1B]/55 hover:text-[#2C1B10]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -703,7 +703,7 @@ export const MenuSection: React.FC = () => {
         <div
           role="tablist"
           aria-label="Menu book chapters"
-          className="no-scrollbar mt-4 flex flex-nowrap items-end gap-1 overflow-x-auto px-1"
+          className="no-scrollbar mt-2.5 flex flex-nowrap items-end gap-1 overflow-x-auto px-1 sm:mt-3"
         >
           {BOOK_SPREADS.map((sp, idx) => {
             const active = !trimmedQuery && idx === displaySpreadIdx;
@@ -714,10 +714,10 @@ export const MenuSection: React.FC = () => {
                 type="button"
                 aria-selected={active}
                 onClick={() => triggerFlip(idx)}
-                className={`shrink-0 cursor-pointer whitespace-nowrap rounded-t-lg border-x border-t px-3.5 py-2 text-[11px] font-bold tracking-wide transition ${
+                className={`shrink-0 cursor-pointer whitespace-nowrap rounded-t-lg border-x border-t px-3 py-1.5 text-[10.5px] font-bold tracking-wide transition sm:px-3.5 sm:py-2 sm:text-[11px] ${
                   active
-                    ? 'border-[#1F3B28] bg-[#1F3B28] text-[#FAF6F0]'
-                    : 'border-[#181512]/12 bg-[#F5EFE4] text-[#181512]/70 hover:bg-[#FCF9F2] hover:text-[#181512]'
+                    ? 'border-[#4A2E1B] bg-[#4A2E1B] text-[#FAF3E6]'
+                    : 'border-[#8F5A34]/22 bg-[#EFE2C6]/85 text-[#4A2E1B]/85 hover:bg-[#FAF3E6] hover:text-[#2C1B10]'
                 }`}
               >
                 <span className="font-mono-readout mr-1.5 text-[9px] opacity-75">
@@ -729,46 +729,46 @@ export const MenuSection: React.FC = () => {
           })}
         </div>
 
-        {/* -------- FIXED-SIZE OPEN 2-PAGE MENU BOOK (Exact same width & height on EVERY spread) -------- */}
-        <div className="relative w-full rounded-b-xl rounded-tr-xl bg-[#1F3B28] p-1.5 shadow-[0_26px_52px_-18px_rgba(24,21,18,0.42)] sm:p-2">
+        {/* -------- FIXED-SIZE OPEN 2-PAGE MENU BOOK (Coffee Brown Binding + Soft Cream Pages) -------- */}
+        <div className="relative w-full rounded-b-xl rounded-tr-xl bg-[#4A2E1B] p-1.5 shadow-[0_26px_52px_-18px_rgba(44,27,16,0.42)] sm:p-2">
           {trimmedQuery ? (
-            <div className="h-[580px] overflow-y-auto rounded-lg bg-[#FCF9F2] p-6 sm:p-8">
-              <div className="mb-5 flex items-baseline justify-between border-b border-[#181512]/14 pb-3">
-                <p className="font-mono-readout text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1F3B28]">
+            <div className="h-[calc(100svh-220px)] min-h-[360px] max-h-[520px] overflow-y-auto rounded-lg bg-[#FAF6EE] p-5 sm:h-[calc(100svh-235px)] sm:min-h-[400px] sm:max-h-[540px] sm:p-8">
+              <div className="mb-5 flex items-baseline justify-between border-b border-[#4A2E1B]/16 pb-3">
+                <p className="font-mono-readout text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8F5A34]">
                   Matches for &ldquo;{query.trim()}&rdquo;
                 </p>
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  className="cursor-pointer text-xs font-semibold text-[#181512]/60 underline underline-offset-4 hover:text-[#181512]"
+                  className="cursor-pointer text-xs font-semibold text-[#4A2E1B]/70 underline underline-offset-4 hover:text-[#2C1B10]"
                 >
                   Back to Menu Book
                 </button>
               </div>
 
               {searchMatches.length === 0 ? (
-                <p className="py-16 text-center font-serif-accent text-xl italic text-[#181512]/65">
+                <p className="py-16 text-center font-serif-accent text-xl italic text-[#4A2E1B]/65">
                   No dishes found matching &ldquo;{query.trim()}&rdquo;.
                 </p>
               ) : (
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                   {searchMatches.map(({ category, items }) => (
                     <div key={category.id}>
-                      <h4 className="font-mono-readout border-b border-dashed border-[#181512]/15 pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1F3B28]">
+                      <h4 className="font-mono-readout border-b border-dashed border-[#4A2E1B]/18 pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8F5A34]">
                         {category.roman}. {category.label}
                       </h4>
                       <ul className="mt-1">
                         {items.map((dish) => (
                           <li
                             key={`${category.id}-${dish.name}`}
-                            className="flex items-center justify-between gap-2 border-b border-[#181512]/6 py-1.5"
+                            className="flex items-center justify-between gap-2 border-b border-[#4A2E1B]/8 py-1.5"
                           >
-                            <span className="flex items-center gap-2 text-[13px] font-semibold text-[#181512]">
+                            <span className="flex items-center gap-2 text-[13px] font-semibold text-[#2C1B10]">
                               <DietDot diet={dish.diet} />
                               {dish.name}
                             </span>
                             {dish.highlight && (
-                              <span className="font-serif-accent text-[11px] italic text-[#1F3B28]">
+                              <span className="font-serif-accent text-[11px] italic text-[#8F5A34]">
                                 {dish.highlight}
                               </span>
                             )}
@@ -783,7 +783,7 @@ export const MenuSection: React.FC = () => {
           ) : (
             <motion.div
               onPanEnd={handleBookSwipe}
-              className="relative h-[565px] w-full select-none overflow-hidden rounded-lg bg-[#FCF9F2] lg:h-[595px]"
+              className="relative h-[calc(100svh-220px)] min-h-[360px] max-h-[520px] w-full select-none overflow-hidden rounded-lg bg-[#FAF6EE] sm:h-[calc(100svh-235px)] sm:min-h-[400px] sm:max-h-[540px]"
             >
               {isMobileBook ? (
                 /* -------- MOBILE: RAZOR-SHARP 2D RESTING PAGE + TEMPORARY 3D FLIP OVERLAY -------- */
@@ -984,18 +984,18 @@ export const MenuSection: React.FC = () => {
         </div>
 
         {/* -------- BOTTOM PAGE-TURN CONTROLS -------- */}
-        <div className="mt-3.5 flex items-center justify-between gap-4">
+        <div className="mt-2.5 flex items-center justify-between gap-2 sm:mt-3 sm:gap-4">
           <button
             type="button"
             disabled={!canPrev || isBusy}
             onClick={() => handleStep(-1)}
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#181512]/16 bg-[#FCF9F2] px-4 py-1.5 text-xs font-bold tracking-wide text-[#1F3B28] transition hover:border-[#1F3B28] hover:bg-white disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-full border border-[#4A2E1B]/20 bg-[#FAF6EE] px-3.5 py-1 text-[11px] font-bold tracking-wide text-[#4A2E1B] transition hover:border-[#4A2E1B] hover:bg-white disabled:cursor-not-allowed disabled:opacity-35 sm:min-h-[38px] sm:gap-1.5 sm:px-4 sm:py-1.5 sm:text-xs"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             {isMobileBook ? 'Prev Page' : 'Previous Spread'}
           </button>
 
-          <p className="font-mono-readout text-[10px] uppercase tracking-[0.15em] text-[#181512]/50">
+          <p className="font-mono-readout hidden text-[10px] uppercase tracking-[0.15em] text-[#4A2E1B]/55 sm:block">
             {isMobileBook ? 'Swipe or tap corner' : 'Drag page or click corner to turn'}
           </p>
 
@@ -1003,10 +1003,10 @@ export const MenuSection: React.FC = () => {
             type="button"
             disabled={!canNext || isBusy}
             onClick={() => handleStep(1)}
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full bg-[#1F3B28] px-5 py-1.5 text-xs font-bold tracking-wide text-[#FAF6F0] shadow-sm transition hover:bg-[#162b1d] disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-full bg-[#4A2E1B] px-4 py-1 text-[11px] font-bold tracking-wide text-[#FAF6EE] shadow-sm transition hover:bg-[#362012] disabled:cursor-not-allowed disabled:opacity-35 sm:min-h-[38px] sm:gap-1.5 sm:px-5 sm:py-1.5 sm:text-xs"
           >
             {isMobileBook ? 'Next Page' : 'Next Spread'}
-            <ChevronRight className="h-4 w-4" />
+            <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
         </div>
       </div>

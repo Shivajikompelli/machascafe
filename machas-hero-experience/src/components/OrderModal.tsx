@@ -41,7 +41,7 @@ export const OrderModal: React.FC<VisitModalProps> = ({ drink, onClose }) => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="visit-modal-title"
-          className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl"
+          className="relative w-full max-w-md overflow-hidden rounded-3xl bg-[#FAF6EE] shadow-2xl"
           initial={{ y: 40, opacity: 0, scale: 0.96 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
           exit={{ y: 24, opacity: 0, scale: 0.96 }}
@@ -83,11 +83,11 @@ export const OrderModal: React.FC<VisitModalProps> = ({ drink, onClose }) => {
 
           <div className="space-y-4 p-6">
             {/* Address */}
-            <div className="flex items-start gap-3 rounded-2xl bg-neutral-50 p-4">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1F3B28]" />
-              <div className="text-xs leading-relaxed text-neutral-700">
-                <p className="font-bold text-neutral-900">Beside Star Zudio, Sagar Ring Road</p>
-                <p className="mt-0.5 text-neutral-600">
+            <div className="flex items-start gap-3 rounded-2xl bg-[#EAE0D0]/65 p-4">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#4A2E1B]" />
+              <div className="text-xs leading-relaxed text-[#2C1B10]/80">
+                <p className="font-bold text-[#2C1B10]">Beside Star Zudio, Sagar Ring Road</p>
+                <p className="mt-0.5 text-[#2C1B10]/70">
                   Flat No. 4-91/1, Altaf Nagar, Lingoji Guda, Saroornagar, Bairamalguda, Hyderabad
                   500079
                 </p>
@@ -96,21 +96,21 @@ export const OrderModal: React.FC<VisitModalProps> = ({ drink, onClose }) => {
 
             {/* Hours & Phone */}
             <div className="grid grid-cols-2 gap-2.5 text-xs">
-              <div className="flex items-center gap-2 rounded-xl border border-neutral-200 px-3.5 py-3 text-neutral-700">
-                <Clock className="h-4 w-4 shrink-0 text-[#1F3B28]" />
+              <div className="flex items-center gap-2 rounded-xl border border-[#4A2E1B]/14 bg-white/70 px-3.5 py-3 text-[#2C1B10]/80">
+                <Clock className="h-4 w-4 shrink-0 text-[#4A2E1B]" />
                 <div>
-                  <p className="font-bold text-neutral-900">10 AM – 10:30 PM</p>
-                  <p className="text-[11px] text-neutral-500">Mon – Sun</p>
+                  <p className="font-bold text-[#2C1B10]">10 AM – 10:30 PM</p>
+                  <p className="text-[11px] text-[#2C1B10]/55">Mon – Sun</p>
                 </div>
               </div>
               <a
                 href="tel:+919676498396"
-                className="flex items-center gap-2 rounded-xl border border-neutral-200 px-3.5 py-3 text-neutral-700 transition hover:border-[#1F3B28]"
+                className="flex items-center gap-2 rounded-xl border border-[#4A2E1B]/14 bg-white/70 px-3.5 py-3 text-[#2C1B10]/80 transition hover:border-[#4A2E1B]"
               >
-                <Phone className="h-4 w-4 shrink-0 text-[#1F3B28]" />
+                <Phone className="h-4 w-4 shrink-0 text-[#4A2E1B]" />
                 <div>
-                  <p className="font-bold text-neutral-900">+91 96764 98396</p>
-                  <p className="text-[11px] text-neutral-500">Tap to call</p>
+                  <p className="font-bold text-[#2C1B10]">+91 96764 98396</p>
+                  <p className="text-[11px] text-[#2C1B10]/55">Tap to call</p>
                 </div>
               </a>
             </div>
@@ -121,7 +121,7 @@ export const OrderModal: React.FC<VisitModalProps> = ({ drink, onClose }) => {
                 href={MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#1F3B28] px-5 py-3.5 text-xs font-bold tracking-wider text-white shadow-lg shadow-[#1F3B28]/20 transition hover:bg-[#172e1f] active:scale-[0.98]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#4A2E1B] px-5 py-3.5 text-xs font-bold tracking-wider text-[#FAF6EE] shadow-lg shadow-[#4A2E1B]/20 transition hover:bg-[#362012] active:scale-[0.98]"
               >
                 <Navigation className="h-4 w-4" />
                 GET DIRECTIONS
@@ -129,7 +129,7 @@ export const OrderModal: React.FC<VisitModalProps> = ({ drink, onClose }) => {
               <button
                 type="button"
                 onClick={handleWhatsApp}
-                className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white px-5 py-3.5 text-xs font-bold tracking-wider text-[#1F3B28] transition hover:border-[#1F3B28] hover:bg-[#FAF6F0] active:scale-[0.98]"
+                className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#4A2E1B]/20 bg-white px-5 py-3.5 text-xs font-bold tracking-wider text-[#4A2E1B] transition hover:border-[#4A2E1B] hover:bg-[#EAE0D0]/50 active:scale-[0.98]"
               >
                 <MessageCircle className="h-4 w-4" />
                 WHATSAPP US
@@ -142,7 +142,7 @@ export const OrderModal: React.FC<VisitModalProps> = ({ drink, onClose }) => {
                 onClose();
                 window.setTimeout(() => scrollToTarget('#visit'), 60);
               }}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F4EFE6] px-5 py-3 text-xs font-bold tracking-wider text-[#1F3B28] transition hover:bg-[#EAE2D4]"
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#EAE0D0] px-5 py-3 text-xs font-bold tracking-wider text-[#4A2E1B] transition hover:bg-[#DFD2BE]"
             >
               <Mail className="h-3.5 w-3.5" />
               SEND AN ENQUIRY

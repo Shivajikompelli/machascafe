@@ -5,7 +5,7 @@ import { MACHAS_WHATSAPP } from '../data/drinks';
 const WHATSAPP_URL = `https://wa.me/${MACHAS_WHATSAPP}?text=${encodeURIComponent(
   "Hi Macha's Coffee & Kitchen!",
 )}`;
-const INSTAGRAM_URL = 'https://instagram.com/machascoffeeandkitchen';
+const INSTAGRAM_URL = 'https://instagram.com/machasrestaurant';
 
 export const FloatingContactDock: React.FC = () => {
   return (
@@ -42,9 +42,9 @@ export const FloatingContactDock: React.FC = () => {
       <a
         href="tel:+919676498396"
         aria-label="Call Macha's Coffee & Kitchen"
-        className="group relative flex h-9 w-9 items-center justify-center rounded-full bg-[#1F3B28] text-[#FAF6F0] shadow-md shadow-black/20 ring-1 ring-white/85 transition hover:-translate-y-0.5 hover:bg-[#162b1d] active:scale-95 sm:h-10 sm:w-10"
+        className="group relative flex h-9 w-9 items-center justify-center rounded-full bg-[#4A2E1B] text-[#FAF6EE] shadow-md shadow-black/20 ring-1 ring-white/85 transition hover:-translate-y-0.5 hover:bg-[#362012] active:scale-95 sm:h-10 sm:w-10"
       >
-        <span className="pointer-events-none absolute right-full mr-2 hidden whitespace-nowrap rounded-full bg-[#1A1714] px-2.5 py-1 text-[10px] font-semibold text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 md:block">
+        <span className="pointer-events-none absolute right-full mr-2 hidden whitespace-nowrap rounded-full bg-[#2C1B10] px-2.5 py-1 text-[10px] font-semibold text-[#FAF6EE] opacity-0 shadow-md transition-opacity group-hover:opacity-100 md:block">
           Call Café
         </span>
         <Phone className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
@@ -56,9 +56,9 @@ export const FloatingContactDock: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Follow Macha's on Instagram"
-        className="group relative flex h-9 w-9 items-center justify-center rounded-full bg-[#1A1714] text-[#FAF6F0] shadow-md shadow-black/20 ring-1 ring-white/85 transition hover:-translate-y-0.5 hover:bg-[#E1306C] active:scale-95 sm:h-10 sm:w-10"
+        className="group relative flex h-9 w-9 items-center justify-center rounded-full bg-[#2C1B10] text-[#FAF6EE] shadow-md shadow-black/20 ring-1 ring-white/85 transition hover:-translate-y-0.5 hover:bg-[#E1306C] active:scale-95 sm:h-10 sm:w-10"
       >
-        <span className="pointer-events-none absolute right-full mr-2 hidden whitespace-nowrap rounded-full bg-[#1A1714] px-2.5 py-1 text-[10px] font-semibold text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 md:block">
+        <span className="pointer-events-none absolute right-full mr-2 hidden whitespace-nowrap rounded-full bg-[#2C1B10] px-2.5 py-1 text-[10px] font-semibold text-[#FAF6EE] opacity-0 shadow-md transition-opacity group-hover:opacity-100 md:block">
           Instagram
         </span>
         <svg

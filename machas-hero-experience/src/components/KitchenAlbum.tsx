@@ -115,14 +115,15 @@ const PHOTOS: Record<string, AlbumPhoto> = {
     story:
       'The original Macha’s legend — fragrant wok-tossed fried rice paired with glossy Indo-Chinese chilli chicken.',
   },
-  courtyard: {
-    id: 'courtyard',
-    title: 'Open-Air Bamboo Courtyard',
-    course: "Visit Macha's",
-    image: '/assets/dishes/courtyard-pergola.jpg',
-    alt: "Macha's open-air courtyard dining under warm bamboo pergolas",
+  broccoli: {
+    id: 'broccoli',
+    title: 'Broccoli Cheese Pepper',
+    course: 'Must Try',
+    price: 229,
+    image: '/assets/dishes/broccoli.jpg',
+    alt: 'Fresh broccoli florets folded into rich aged cheddar cream with cracked black pepper',
     story:
-      'Beside Star Zudio, near Sagar Ring Road. Walk in for dine-in, drive-through, or curbside pickup daily from 10 AM to 10:30 PM.',
+      'Tender green florets folded into rich aged cheddar cream and finished with freshly cracked black pepper.',
   },
 };
 
@@ -213,20 +214,20 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
         ref={stageRef}
         id="kitchen-album"
         aria-labelledby="kitchen-album-title"
-        className="relative bg-white text-[#1A1714]"
+        className="relative bg-[#F6ECDA] text-[#2C1B10]"
         style={{ height: '380svh' }}
       >
-        <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden bg-white">
+        <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden bg-[#F6ECDA]">
           {/* -------- COMPACT TOP HEADER -------- */}
           <div className="flex w-full shrink-0 items-center justify-between gap-4 px-4 py-3 sm:px-6 sm:py-3.5">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
               <h2
                 id="kitchen-album-title"
-                className="font-serif-accent text-xl font-semibold leading-tight tracking-[-0.02em] text-[#1A1714] sm:text-2xl lg:text-3xl"
+                className="font-serif-accent text-xl font-semibold leading-tight tracking-[-0.02em] text-[#2C1B10] sm:text-2xl lg:text-3xl"
               >
-                Inside <span className="text-[#1F3B28]">Macha&apos;s Coffee &amp; Kitchen.</span>
+                Inside <span className="text-[#4A2E1B]">Macha&apos;s</span>
               </h2>
-              <span className="font-mono-readout hidden text-[10px] font-medium uppercase tracking-[0.14em] text-[#1F3B28]/70 lg:inline">
+              <span className="font-mono-readout hidden text-[10px] font-medium uppercase tracking-[0.14em] text-[#8F5A34] lg:inline">
                 Kitchen Album
               </span>
             </div>
@@ -236,7 +237,7 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
                 type="button"
                 onClick={() => nudgeScroll(-1)}
                 aria-label="Scroll album backward"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#1A1714]/15 bg-white text-[#1F3B28] transition hover:border-[#1F3B28] hover:bg-[#FAF6F0] active:scale-95"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#4A2E1B]/18 bg-[#FAF6EE] text-[#4A2E1B] transition hover:border-[#4A2E1B] hover:bg-white active:scale-95"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -244,15 +245,15 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
                 type="button"
                 onClick={() => nudgeScroll(1)}
                 aria-label="Scroll album forward"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#1A1714]/15 bg-white text-[#1F3B28] transition hover:border-[#1F3B28] hover:bg-[#FAF6F0] active:scale-95"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#4A2E1B]/18 bg-[#FAF6EE] text-[#4A2E1B] transition hover:border-[#4A2E1B] hover:bg-white active:scale-95"
               >
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          {/* -------- FULL-HEIGHT WARM CREAM BOARD (3 columns per viewport, tight gaps) -------- */}
-          <div className="relative flex min-h-0 flex-1 overflow-hidden border-y border-[#1A1714]/8 bg-[#F4EFE6]">
+          {/* -------- FULL-HEIGHT WARM GOLDEN COFFEE-SAND BOARD (3 columns per viewport, tight gaps) -------- */}
+          <div className="bg-theme-sand relative flex min-h-0 flex-1 overflow-hidden border-y border-[#8F5A34]/18">
             <div
               ref={trackRef}
               className="flex h-full items-stretch gap-3 px-4 py-3 will-change-transform md:gap-4 md:py-4"
@@ -315,10 +316,10 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
                   </button>
 
                   <div className="min-w-0 flex-1 pr-1">
-                    <h3 className="font-serif-accent text-lg font-medium italic text-[#1F3B28] lg:text-xl">
+                    <h3 className="font-serif-accent text-lg font-medium italic text-[#4A2E1B] lg:text-xl">
                       Slow Pours
                     </h3>
-                    <p className="mt-1 line-clamp-3 text-xs leading-[1.55] text-[#1A1714]/75 lg:text-[13px] xl:line-clamp-none">
+                    <p className="mt-1 line-clamp-3 text-xs leading-[1.55] text-[#2C1B10]/75 lg:text-[13px] xl:line-clamp-none">
                       Rich cocoa mochas, classic brass-davara South Indian pours, and chilled fruit
                       mocktails poured fresh behind the bar.
                     </p>
@@ -412,10 +413,10 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
                   </button>
 
                   <div className="min-w-0 flex-1 pr-1">
-                    <h3 className="font-serif-accent text-lg font-medium italic text-[#1F3B28] lg:text-xl">
+                    <h3 className="font-serif-accent text-lg font-medium italic text-[#4A2E1B] lg:text-xl">
                       European Craft
                     </h3>
-                    <p className="mt-1 line-clamp-3 text-xs leading-[1.55] text-[#1A1714]/75 lg:text-[13px] xl:line-clamp-none">
+                    <p className="mt-1 line-clamp-3 text-xs leading-[1.55] text-[#2C1B10]/75 lg:text-[13px] xl:line-clamp-none">
                       Silky parmesan Alfredo pasta, handcrafted ravioli, and warm garlic bread —
                       made from scratch for unhurried dinners.
                     </p>
@@ -454,29 +455,29 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
                 </div>
               </div>
 
-              {/* COL 7: Visit Macha's — Wide Courtyard Photo + Story & CTA */}
+              {/* COL 7: Visit Macha's — Broccoli Cheese Pepper Dish Photo + Story & CTA */}
               <div className={`${colClass} gap-3`}>
                 <button
                   type="button"
-                  onClick={() => setSelectedPhoto(PHOTOS.courtyard)}
+                  onClick={() => setSelectedPhoto(PHOTOS.broccoli)}
                   className="album-print flex min-h-0 flex-[1.25] w-full cursor-pointer flex-col text-left transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   <span className="album-pin" aria-hidden="true" />
                   <div className="min-h-0 flex-1 overflow-hidden bg-[#DDD5C7]">
                     <img
                       ref={registerImg(10)}
-                      src={PHOTOS.courtyard.image}
-                      alt={PHOTOS.courtyard.alt}
+                      src={PHOTOS.broccoli.image}
+                      alt={PHOTOS.broccoli.alt}
                       className="h-full w-full object-cover will-change-transform"
                     />
                   </div>
                 </button>
 
                 <div className="flex min-h-0 flex-1 flex-col justify-center px-1">
-                  <h3 className="font-serif-accent text-lg font-medium italic text-[#1F3B28] lg:text-xl">
+                  <h3 className="font-serif-accent text-lg font-medium italic text-[#4A2E1B] lg:text-xl">
                     Visit Macha&apos;s
                   </h3>
-                  <p className="mt-1 line-clamp-3 text-xs leading-[1.55] text-[#1A1714]/75 lg:text-[13px] xl:line-clamp-none">
+                  <p className="mt-1 line-clamp-3 text-xs leading-[1.55] text-[#2C1B10]/75 lg:text-[13px] xl:line-clamp-none">
                     Beside Star Zudio, near Sagar Ring Road. Walk in for dine-in, drive-through, or
                     curbside pickup daily from 10 AM to 10:30 PM.
                   </p>
@@ -484,7 +485,7 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
                     <button
                       type="button"
                       onClick={onVisitClick}
-                      className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full bg-[#1F3B28] px-5 py-2 text-[11px] font-bold tracking-[0.12em] text-white shadow-sm transition hover:bg-[#162b1d] active:scale-95"
+                      className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full bg-[#4A2E1B] px-5 py-2 text-[11px] font-bold tracking-[0.12em] text-[#FAF6EE] shadow-sm transition hover:bg-[#362012] active:scale-95"
                     >
                       <MapPin className="h-3.5 w-3.5" />
                       VISIT US
@@ -496,16 +497,16 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
           </div>
 
           {/* -------- COMPACT BOTTOM PROGRESS BAR -------- */}
-          <div className="flex w-full shrink-0 items-center justify-between gap-4 bg-white px-4 py-3 sm:px-6">
-            <div className="relative h-[2px] w-36 overflow-hidden bg-[#1A1714]/15 sm:w-52">
+          <div className="flex w-full shrink-0 items-center justify-between gap-4 bg-[#FAF6EE] px-4 py-3 sm:px-6">
+            <div className="relative h-[2px] w-36 overflow-hidden bg-[#4A2E1B]/18 sm:w-52">
               <span
                 ref={barRef}
-                className="absolute inset-0 origin-left bg-[#1F3B28]"
+                className="absolute inset-0 origin-left bg-[#4A2E1B]"
                 style={{ transform: 'scaleX(0.1)' }}
               />
             </div>
 
-            <p className="font-mono-readout text-[10px] font-medium uppercase tracking-[0.15em] text-[#1A1714]/55">
+            <p className="font-mono-readout text-[10px] font-medium uppercase tracking-[0.15em] text-[#2C1B10]/55">
               SCROLL TO EXPLORE · CLICK ANY PHOTO TO VIEW
             </p>
           </div>
@@ -549,24 +550,24 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
                 </button>
               </div>
 
-              <div className="p-6">
+              <div className="bg-[#FAF6EE] p-6">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono-readout text-[10px] font-semibold uppercase tracking-[0.16em] text-[#1F3B28]">
+                  <span className="font-mono-readout text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8F5A34]">
                     {selectedPhoto.course}
                   </span>
                   {selectedPhoto.price && (
-                    <span className="tabular-nums text-sm font-extrabold text-[#1F3B28]">
+                    <span className="tabular-nums text-sm font-extrabold text-[#4A2E1B]">
                       ₹{selectedPhoto.price}
                     </span>
                   )}
                 </div>
                 <h3
                   id="lightbox-title"
-                  className="font-serif-accent mt-1 text-2xl font-semibold text-[#1A1714]"
+                  className="font-serif-accent mt-1 text-2xl font-semibold text-[#2C1B10]"
                 >
                   {selectedPhoto.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#1A1714]/75">
+                <p className="mt-2 text-sm leading-relaxed text-[#2C1B10]/75">
                   {selectedPhoto.story}
                 </p>
               </div>

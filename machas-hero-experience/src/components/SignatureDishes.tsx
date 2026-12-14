@@ -29,12 +29,12 @@ const COMBOS: SignatureCombo[] = [
   {
     id: 'european-bar',
     label: 'Combo 01 · European Craft',
-    topColor: '#1F3B28',
-    topPlateBg: '#162B1D',
-    topAccent: '#D9E6C3',
-    bottomColor: '#B65336',
-    bottomPlateBg: '#8D3C24',
-    bottomAccent: '#FBE3D3',
+    topColor: '#4A2E1B',
+    topPlateBg: '#362012',
+    topAccent: '#E7D5BC',
+    bottomColor: '#B39772',
+    bottomPlateBg: '#8E7351',
+    bottomAccent: '#FAF6EE',
     topDish: {
       num: '01.',
       name: 'European Ravioli',
@@ -63,12 +63,12 @@ const COMBOS: SignatureCombo[] = [
   {
     id: 'grill-wok',
     label: 'Combo 02 · Grill & Wok',
-    topColor: '#36583B',
-    topPlateBg: '#27422B',
-    topAccent: '#DFECD2',
-    bottomColor: '#C4772D',
-    bottomPlateBg: '#995A1F',
-    bottomAccent: '#FCE8D2',
+    topColor: '#634128',
+    topPlateBg: '#4A2E1B',
+    topAccent: '#EFE0CA',
+    bottomColor: '#9A6338',
+    bottomPlateBg: '#784A27',
+    bottomAccent: '#FAF6EE',
     topDish: {
       num: '01.',
       name: 'Smoky Grilled Paneer',
@@ -97,12 +97,12 @@ const COMBOS: SignatureCombo[] = [
   {
     id: 'creamy-comfort',
     label: 'Combo 03 · Comfort Plates',
-    topColor: '#2B5038',
-    topPlateBg: '#1E3A28',
-    topAccent: '#D9E6C3',
-    bottomColor: '#A84B31',
-    bottomPlateBg: '#7E3521',
-    bottomAccent: '#FADFD2',
+    topColor: '#3B2415',
+    topPlateBg: '#2C1B10',
+    topAccent: '#DFC9A8',
+    bottomColor: '#A67C52',
+    bottomPlateBg: '#805E3C',
+    bottomAccent: '#FAF6EE',
     topDish: {
       num: '01.',
       name: 'Alfredo Pasta',
@@ -131,12 +131,12 @@ const COMBOS: SignatureCombo[] = [
   {
     id: 'sweet-finishes',
     label: 'Combo 04 · Sweet Finishes',
-    topColor: '#6E3B26',
-    topPlateBg: '#522A1A',
-    topAccent: '#F8DFC9',
-    bottomColor: '#1F3B28',
-    bottomPlateBg: '#152A1C',
-    bottomAccent: '#D9E6C3',
+    topColor: '#7A4A2A',
+    topPlateBg: '#5C361D',
+    topAccent: '#F5E4CE',
+    bottomColor: '#4A2E1B',
+    bottomPlateBg: '#362012',
+    bottomAccent: '#E7D5BC',
     topDish: {
       num: '01.',
       name: 'Chocolate with Brownie',
@@ -188,7 +188,7 @@ export const SignatureDishes: React.FC = () => {
       ref={sectionRef}
       id="signatures"
       aria-labelledby="signatures-heading"
-      className="relative h-[100svh] min-h-[660px] w-full overflow-hidden border-t border-[#1F3B28]/12 bg-[#F7F3EB] text-[#3A2416]"
+      className="bg-theme-champagne relative h-[100svh] min-h-[660px] w-full overflow-hidden border-t border-[#8F5A34]/18 text-[#2C1B10]"
     >
       {/* -------- TOP-LEFT: STACKED CONDENSED DISPLAY TITLE -------- */}
       <motion.div
@@ -199,7 +199,7 @@ export const SignatureDishes: React.FC = () => {
       >
         <h2
           id="signatures-heading"
-          className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase leading-[1.08] tracking-[0.03em] text-[#1F3B28]"
+          className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase leading-[1.08] tracking-[0.03em] text-[#4A2E1B]"
         >
           SIGNATURE
           <br />
@@ -342,13 +342,13 @@ export const SignatureDishes: React.FC = () => {
                 transition={{ duration: 0.42, delay: 0.94, ease: EASE_POSTER }}
                 className="mb-2 max-w-[145px] sm:max-w-[175px]"
               >
-                <span className="font-mono-readout block text-sm font-extrabold leading-none text-[#1F3B28] sm:text-lg">
+                <span className="font-mono-readout block text-sm font-extrabold leading-none text-[#4A2E1B] sm:text-lg">
                   {combo.leftDrink.num}
                 </span>
-                <h3 className="mt-1 text-xs font-bold leading-tight text-[#1F3B28] sm:text-sm">
+                <h3 className="mt-1 text-xs font-bold leading-tight text-[#4A2E1B] sm:text-sm">
                   {combo.leftDrink.name}
                 </h3>
-                <p className="mt-0.5 text-[10px] leading-snug text-[#4A3323]/75 sm:text-[11px]">
+                <p className="mt-0.5 text-[10px] leading-snug text-[#2C1B10]/70 sm:text-[11px]">
                   {combo.leftDrink.desc}
                 </p>
               </motion.div>
@@ -385,13 +385,13 @@ export const SignatureDishes: React.FC = () => {
                 transition={{ duration: 0.42, delay: 1.02, ease: EASE_POSTER }}
                 className="mt-2 max-w-[145px] text-right sm:max-w-[175px]"
               >
-                <span className="font-mono-readout block text-sm font-extrabold leading-none text-[#B65336] sm:text-lg">
+                <span className="font-mono-readout block text-sm font-extrabold leading-none text-[#8F5A34] sm:text-lg">
                   {combo.rightDrink.num}
                 </span>
-                <h3 className="mt-1 text-xs font-bold leading-tight text-[#3A2416] sm:text-sm">
+                <h3 className="mt-1 text-xs font-bold leading-tight text-[#2C1B10] sm:text-sm">
                   {combo.rightDrink.name}
                 </h3>
-                <p className="mt-0.5 text-[10px] leading-snug text-[#4A3323]/75 sm:text-[11px]">
+                <p className="mt-0.5 text-[10px] leading-snug text-[#2C1B10]/70 sm:text-[11px]">
                   {combo.rightDrink.desc}
                 </p>
               </motion.div>
@@ -413,23 +413,23 @@ export const SignatureDishes: React.FC = () => {
             >
               <span
                 className={`block h-1.5 rounded-full transition-all duration-300 ${
-                  idx === comboIdx ? 'w-7 bg-[#1F3B28]' : 'w-2 bg-[#1F3B28]/25 hover:bg-[#1F3B28]/50'
+                  idx === comboIdx ? 'w-7 bg-[#4A2E1B]' : 'w-2 bg-[#C9B393] hover:bg-[#B39772]'
                 }`}
               />
             </button>
           ))}
         </div>
-        <span className="font-mono-readout hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4A3323]/60 sm:inline">
+        <span className="font-mono-readout hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4A2E1B]/65 sm:inline">
           {combo.label}
         </span>
       </div>
 
       {/* -------- BOTTOM-RIGHT: MINIMAL VENUE FOOTER -------- */}
       <div className="absolute bottom-5 right-5 z-30 text-right sm:bottom-7 sm:right-10 lg:right-14">
-        <p className="font-mono-readout text-[10px] font-bold uppercase tracking-[0.16em] text-[#1F3B28]">
+        <p className="font-mono-readout text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A2E1B]">
           MACHA&apos;S COFFEE &amp; KITCHEN
         </p>
-        <p className="mt-0.5 text-[10px] text-[#4A3323]/65">
+        <p className="mt-0.5 text-[10px] text-[#2C1B10]/60">
           Beside Star Zudio, Sagar Ring Road · Daily 10 AM – 10:30 PM
         </p>
       </div>

@@ -30,6 +30,7 @@ import {
 } from './components/CourtyardAndReviews';
 import { VisitFooter } from './components/VisitFooter';
 import { FloatingContactDock } from './components/FloatingContactDock';
+import { IntroMascotExperience } from './components/IntroMascotExperience';
 import { APP_ROUTES, PageHeader } from './components/PageHeader';
 import { startScroll, resetScrollTop, pauseScroll, resumeScroll } from './lib/scroll-engine';
 
@@ -52,6 +53,7 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [heroInView, setHeroInView] = useState(true);
   const [activeHomeRoute, setActiveHomeRoute] = useState<string>('/');
+  const [introDone, setIntroDone] = useState(false);
   const heroRef = useRef<HTMLDivElement | null>(null);
 
   // Reset scroll to top cleanly whenever the route changes
@@ -66,11 +68,12 @@ export default function App() {
     if (!isHome) return;
     const sectionMap: { id: string; route: string }[] = [
       { id: 'hero', route: '/' },
-      { id: 'about', route: '/about' },
       { id: 'signatures', route: '/signatures' },
       { id: 'menu', route: '/menu' },
-      { id: 'courtyard', route: '/courtyard' },
+      { id: 'about', route: '/about' },
       { id: 'reviews', route: '/reviews' },
+      { id: 'courtyard', route: '/courtyard' },
+      { id: 'visit', route: '/visit' },
     ];
 
     const elements = sectionMap
@@ -168,15 +171,15 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [goNext, goPrev, orderDrink, mobileMenuOpen, heroInView]);
 
-  // Continuous automatic carousel animation (pauses offscreen, under reduced motion, or while modal/drawer is open)
+  // Continuous automatic carousel animation (pauses during intro, offscreen, under reduced motion, or while modal/drawer is open)
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !heroInView || orderDrink || mobileMenuOpen) return;
+    if (reduced || !introDone || !heroInView || orderDrink || mobileMenuOpen) return;
     const timer = window.setInterval(() => {
       setStep((s) => s + 1);
     }, 3200);
     return () => window.clearInterval(timer);
-  }, [heroInView, orderDrink, mobileMenuOpen]);
+  }, [introDone, heroInView, orderDrink, mobileMenuOpen]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (isMobile) return;
@@ -252,16 +255,25 @@ export default function App() {
     <div
       ref={heroRef}
       id="hero"
-      className="relative flex min-h-[100svh] w-full flex-col bg-white"
+      className="relative flex min-h-[100svh] w-full flex-col bg-[#F6ECDA]"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => {
         mouseX.set(0);
         mouseY.set(0);
       }}
     >
-      {/* ===================== COLORED HERO STAGE ===================== */}
+      {/* ===================== LIGHT COFFEE-BEIGE & GOLDISH HERO STAGE ===================== */}
       <section className="relative flex flex-1 flex-col justify-between overflow-hidden">
-        {/* Smoothly cross-fading radial color backdrop */}
+        {/* Sunlit light coffee-beige & warm antique gold radial backdrop */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 84% 76% at 50% 40%, #EFE2C6 0%, #DEC69E 52%, #C6A26E 100%)',
+          }}
+        />
+
+        {/* Subtle per-drink sunlit golden aura behind the active cup */}
         <AnimatePresence mode="sync">
           <motion.div
             key={activeDrink.id}
@@ -269,19 +281,19 @@ export default function App() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             style={{
-              background: `radial-gradient(ellipse 75% 70% at 50% 45%, ${activeDrink.bgCenter} 0%, ${activeDrink.bgEdge} 100%)`,
+              background: `radial-gradient(circle 44% at 50% 50%, ${activeDrink.haloGlow} 0%, rgba(255,255,255,0) 72%)`,
             }}
           />
         </AnimatePresence>
 
-        {/* Subtle warm vignette glow */}
+        {/* Soft warm golden champagne top sheen */}
         <div
-          className="pointer-events-none absolute inset-0 opacity-30"
+          className="pointer-events-none absolute inset-0 opacity-45"
           style={{
             background:
-              'radial-gradient(circle at 50% 40%, rgba(255,255,255,0.32) 0%, rgba(0,0,0,0) 62%)',
+              'radial-gradient(circle at 50% 24%, rgba(255,248,232,0.58) 0%, rgba(255,248,232,0) 62%)',
           }}
         />
 
@@ -291,7 +303,7 @@ export default function App() {
           <Link
             to="/"
             aria-label="Macha's Coffee & Kitchen"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FAF6F0] p-1.5 shadow-md ring-2 ring-white/40 transition hover:scale-105 sm:h-14 sm:w-14"
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FAF6EE] p-1.5 shadow-md ring-2 ring-[#4A2E1B]/15 transition hover:scale-105 sm:h-14 sm:w-14"
           >
             <img
               src="/assets/logo.png"
@@ -311,8 +323,8 @@ export default function App() {
                 to={route.to}
                 end={route.to === '/'}
                 className={({ isActive }) =>
-                  `text-xs font-semibold tracking-[0.14em] transition hover:text-white hover:underline hover:underline-offset-8 ${
-                    isActive ? 'text-white underline underline-offset-8' : 'text-white/85'
+                  `text-xs font-bold tracking-[0.14em] transition hover:text-[#2C1B10] hover:underline hover:underline-offset-8 ${
+                    isActive ? 'text-[#2C1B10] underline underline-offset-8' : 'text-[#2C1B10]/75'
                   }`
                 }
               >
@@ -326,7 +338,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setOrderDrink(activeDrink)}
-              className="hidden cursor-pointer rounded-full bg-white px-6 py-2.5 text-xs font-bold tracking-[0.12em] text-[#1F3B28] shadow-md transition hover:-translate-y-0.5 hover:bg-[#FAF6F0] active:translate-y-0 md:inline-flex"
+              className="hidden cursor-pointer rounded-full bg-[#4A2E1B] px-6 py-2.5 text-xs font-bold tracking-[0.12em] text-[#FAF6EE] shadow-md shadow-[#4A2E1B]/18 transition hover:-translate-y-0.5 hover:bg-[#362012] active:translate-y-0 md:inline-flex"
             >
               VISIT US
             </button>
@@ -335,7 +347,7 @@ export default function App() {
               type="button"
               onClick={() => setOrderDrink(activeDrink)}
               aria-label="Visit Macha's Coffee & Kitchen"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25 md:hidden"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#4A2E1B]/12 text-[#4A2E1B] backdrop-blur-sm transition hover:bg-[#4A2E1B]/20 md:hidden"
             >
               <MapPin className="h-5 w-5" />
             </button>
@@ -345,7 +357,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileMenuOpen}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25 md:hidden"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#4A2E1B]/12 text-[#4A2E1B] backdrop-blur-sm transition hover:bg-[#4A2E1B]/20 md:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -369,7 +381,7 @@ export default function App() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -26, scale: 1.04 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className={`font-display whitespace-nowrap text-center leading-[0.84] tracking-[0.02em] text-white/95 drop-shadow-[0_12px_28px_rgba(0,0,0,0.14)] ${
+                className={`font-display whitespace-nowrap text-center leading-[0.84] tracking-[0.02em] text-[#FAF6EE]/92 drop-shadow-[0_10px_24px_rgba(92,58,28,0.2)] ${
                   activeDrink.backdropWord.length > 7
                     ? 'text-[20vw] sm:text-[17vw] lg:text-[15.5rem]'
                     : 'text-[27vw] sm:text-[23vw] lg:text-[20rem]'
@@ -496,7 +508,7 @@ export default function App() {
           </div>
         </motion.div>
 
-        {/* -------- CURVED CONVEX WHITE ARCH DIVIDER (z-25: sits IN FRONT of side cups z-18, BEHIND center cup z-35) -------- */}
+        {/* -------- CURVED CONVEX WARM-CHAMPAGNE ARCH DIVIDER (z-25: sits IN FRONT of side cups z-18, BEHIND center cup z-35) -------- */}
         <div className="pointer-events-none relative z-[25] -mt-12 w-full leading-none sm:-mt-16 lg:-mt-20">
           <svg
             viewBox="0 0 1440 96"
@@ -504,20 +516,20 @@ export default function App() {
             className="block h-12 w-full sm:h-16 lg:h-20"
             aria-hidden="true"
           >
-            <path d="M0,96 Q720,0 1440,96 L1440,96 L0,96 Z" fill="#FFFFFF" />
+            <path d="M0,96 Q720,0 1440,96 L1440,96 L0,96 Z" fill="#F6ECDA" />
           </svg>
         </div>
       </section>
 
-      {/* ===================== WHITE GROUNDED FOOTER BAR ===================== */}
-      <footer className="relative z-[25] w-full bg-white pb-7 pt-2 sm:pb-9 sm:pt-1">
+      {/* ===================== WARM CHAMPAGNE GROUNDED FOOTER BAR ===================== */}
+      <footer className="relative z-[25] w-full bg-[#F6ECDA] pb-7 pt-2 sm:pb-9 sm:pt-1">
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 px-6 sm:px-10 md:grid-cols-12 md:gap-4">
           {/* CENTER CTA + PROGRESS DOTS (Auto-animating — no Prev/Next buttons) */}
           <div className="order-1 flex flex-col items-center justify-center md:order-2 md:col-span-4">
             <button
               type="button"
               onClick={() => setOrderDrink(activeDrink)}
-              className="inline-flex min-h-[46px] min-w-[164px] cursor-pointer items-center justify-center rounded-full bg-[#1F3B28] px-8 py-3 text-xs font-extrabold tracking-[0.12em] text-white shadow-md shadow-[#1F3B28]/15 transition hover:bg-[#162b1d] active:scale-95"
+              className="inline-flex min-h-[46px] min-w-[164px] cursor-pointer items-center justify-center rounded-full bg-[#4A2E1B] px-8 py-3 text-xs font-extrabold tracking-[0.12em] text-[#FAF6EE] shadow-md shadow-[#4A2E1B]/20 transition hover:bg-[#362012] active:scale-95"
             >
               VISIT US
             </button>
@@ -539,7 +551,7 @@ export default function App() {
                   >
                     <span
                       className={`block h-1.5 rounded-full transition-all duration-300 ${
-                        isCurrent ? 'w-7 bg-[#1F3B28]' : 'w-2 bg-neutral-300 hover:bg-neutral-400'
+                        isCurrent ? 'w-7 bg-[#4A2E1B]' : 'w-2 bg-[#4A2E1B]/25 hover:bg-[#4A2E1B]/45'
                       }`}
                     />
                   </button>
@@ -566,10 +578,10 @@ export default function App() {
                   >
                     {activeDrink.name}
                   </span>
-                  <span className="text-xs font-semibold text-neutral-400">·</span>
-                  <span className="text-xs font-bold text-neutral-700">₹{activeDrink.price}</span>
+                  <span className="text-xs font-semibold text-[#4A2E1B]/40">·</span>
+                  <span className="text-xs font-bold text-[#2C1B10]">₹{activeDrink.price}</span>
                 </div>
-                <p className="mx-auto max-w-sm text-[11px] font-semibold leading-relaxed tracking-[0.04em] text-[#1F3B28]/85 sm:text-xs md:mx-0">
+                <p className="mx-auto max-w-sm text-[11px] font-semibold leading-relaxed tracking-[0.04em] text-[#2C1B10]/78 sm:text-xs md:mx-0">
                   {activeDrink.description}
                 </p>
               </motion.div>
@@ -579,35 +591,35 @@ export default function App() {
           {/* RIGHT STATS (Desktop only — matching the video's clean mobile layout) */}
           <div className="order-3 hidden items-center justify-end gap-7 md:col-span-4 md:flex lg:gap-9">
             <div className="flex flex-col items-start">
-              <div className="flex items-center gap-1.5 text-[#1F3B28]">
-                <Star className="h-4 w-4 fill-[#1F3B28]" />
+              <div className="flex items-center gap-1.5 text-[#4A2E1B]">
+                <Star className="h-4 w-4 fill-[#8F5A34] text-[#8F5A34]" />
                 <span className="text-lg font-extrabold leading-none">4.7</span>
               </div>
-              <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-neutral-500">
+              <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-[#2C1B10]/55">
                 Google Rated
               </span>
             </div>
 
-            <div className="h-8 w-px bg-neutral-200" aria-hidden="true" />
+            <div className="h-8 w-px bg-[#4A2E1B]/15" aria-hidden="true" />
 
             <div className="flex flex-col items-start">
-              <div className="flex items-center gap-1.5 text-[#1F3B28]">
-                <Coffee className="h-4 w-4" />
+              <div className="flex items-center gap-1.5 text-[#4A2E1B]">
+                <Coffee className="h-4 w-4 text-[#8F5A34]" />
                 <span className="text-lg font-extrabold leading-none">200+</span>
               </div>
-              <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-neutral-500">
+              <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-[#2C1B10]/55">
                 Daily Brews
               </span>
             </div>
 
-            <div className="h-8 w-px bg-neutral-200" aria-hidden="true" />
+            <div className="h-8 w-px bg-[#4A2E1B]/15" aria-hidden="true" />
 
             <div className="flex flex-col items-start">
-              <div className="flex items-center gap-1.5 text-[#1F3B28]">
-                <Sparkles className="h-4 w-4" />
+              <div className="flex items-center gap-1.5 text-[#4A2E1B]">
+                <Sparkles className="h-4 w-4 text-[#8F5A34]" />
                 <span className="text-lg font-extrabold leading-none">100%</span>
               </div>
-              <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-neutral-500">
+              <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-[#2C1B10]/55">
                 Fresh Roasted
               </span>
             </div>
@@ -618,7 +630,17 @@ export default function App() {
   );
 
   return (
-    <main className="relative min-h-[100svh] w-full">
+    <>
+      {/* Opening Walking-Cup Intro -> Bottom-Left Interactive 5% Discount Cup */}
+      <IntroMascotExperience
+        onPhaseChange={(phase) => setIntroDone(phase === 'docked')}
+      />
+
+      <motion.main
+        initial={{ opacity: 1 }}
+        animate={{ opacity: 1 }}
+        className="relative min-h-[100svh] w-full"
+      >
       {/* Persistent Editorial Header on all inner routes (/album, /about, /signatures, /menu, /courtyard, /visit) */}
       {!isHome && (
         <PageHeader
@@ -636,7 +658,7 @@ export default function App() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -24, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed left-1/2 top-4 z-40 hidden -translate-x-1/2 items-center gap-1 rounded-full bg-white/92 p-1.5 shadow-lg shadow-[#1A1714]/10 ring-1 ring-[#1A1714]/10 backdrop-blur-md md:flex"
+            className="fixed left-1/2 top-4 z-40 hidden -translate-x-1/2 items-center gap-1 rounded-full bg-[#F6ECDA]/94 p-1.5 shadow-lg shadow-[#2C1B10]/14 ring-1 ring-[#8F5A34]/20 backdrop-blur-md md:flex"
           >
             {APP_ROUTES.map((route) => {
               const isCurrent = activeHomeRoute === route.to;
@@ -647,8 +669,8 @@ export default function App() {
                   end={route.to === '/'}
                   className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] transition ${
                     isCurrent
-                      ? 'bg-[#1F3B28] text-white'
-                      : 'text-[#1A1714]/75 hover:bg-[#F4EFE6] hover:text-[#1F3B28]'
+                      ? 'bg-[#4A2E1B] text-[#FAF3E6]'
+                      : 'text-[#2C1B10]/78 hover:bg-[#E4CFA9] hover:text-[#4A2E1B]'
                   }`}
                 >
                   {route.label}
@@ -657,7 +679,11 @@ export default function App() {
             })}
             <NavLink
               to="/visit"
-              className="ml-1 rounded-full bg-[#1F3B28] px-4 py-1.5 text-[11px] font-bold tracking-[0.12em] text-white transition hover:bg-[#162b1d]"
+              className={`ml-1 rounded-full px-4 py-1.5 text-[11px] font-bold tracking-[0.12em] transition ${
+                activeHomeRoute === '/visit'
+                  ? 'bg-[#4A2E1B] text-[#FAF3E6]'
+                  : 'border border-[#4A2E1B]/30 text-[#4A2E1B] hover:bg-[#E4CFA9]'
+              }`}
             >
               VISIT US
             </NavLink>
@@ -666,17 +692,27 @@ export default function App() {
       </AnimatePresence>
 
       {/* ===================== MULTI-PAGE ROUTES ===================== */}
-      <Routes>
+      <motion.div
+        initial={{ scale: 1.035, filter: 'blur(10px)' }}
+        animate={
+          introDone
+            ? { scale: 1, filter: 'blur(0px)' }
+            : { scale: 1.035, filter: 'blur(10px)' }
+        }
+        transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Routes>
         <Route
           path="/"
           element={
             <>
               {heroBlock}
               <KitchenAlbum onVisitClick={() => navigate('/visit')} />
-              <AboutSection />
               <SignatureDishes />
               <MenuSection />
-              <CourtyardAndReviews />
+              <AboutSection />
+              <ReviewsSection />
+              <CourtyardSection />
               <VisitFooter />
             </>
           }
@@ -737,7 +773,8 @@ export default function App() {
         />
         <Route path="/visit" element={<VisitFooter />} />
         <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+        </Routes>
+      </motion.div>
 
       {/* Mobile Navigation Drawer (Routes directly to pages) */}
       <AnimatePresence>
@@ -758,7 +795,7 @@ export default function App() {
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
-              className="flex h-full w-[82vw] max-w-xs flex-col justify-between bg-[#FAF6F0] p-6 text-[#1A1714] shadow-2xl"
+              className="flex h-full w-[82vw] max-w-xs flex-col justify-between bg-[#F6ECDA] p-6 text-[#2C1B10] shadow-2xl"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -770,9 +807,9 @@ export default function App() {
                     <img
                       src="/assets/logo.png"
                       alt="Macha's Coffee & Kitchen"
-                      className="h-10 w-10 rounded-full bg-white p-1 object-contain ring-1 ring-[#1A1714]/10"
+                      className="h-10 w-10 rounded-full bg-white p-1 object-contain ring-1 ring-[#4A2E1B]/12"
                     />
-                    <span className="font-serif-accent text-base font-semibold text-[#1F3B28]">
+                    <span className="font-serif-accent text-base font-semibold text-[#4A2E1B]">
                       Macha&apos;s
                     </span>
                   </Link>
@@ -780,7 +817,7 @@ export default function App() {
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
                     aria-label="Close navigation menu"
-                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#1A1714]/8 text-[#1A1714]"
+                    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#4A2E1B]/10 text-[#4A2E1B]"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -796,8 +833,8 @@ export default function App() {
                       className={({ isActive }) =>
                         `flex min-h-[48px] items-center rounded-xl px-3 text-sm font-bold tracking-[0.1em] transition ${
                           isActive
-                            ? 'bg-[#1F3B28] text-white'
-                            : 'text-[#1A1714] hover:bg-[#EFE9DF] hover:text-[#1F3B28]'
+                            ? 'bg-[#4A2E1B] text-[#FAF6EE]'
+                            : 'text-[#2C1B10] hover:bg-[#EAE0D0] hover:text-[#4A2E1B]'
                         }`
                       }
                     >
@@ -810,7 +847,7 @@ export default function App() {
               <Link
                 to="/visit"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#1F3B28] px-6 py-3 text-xs font-extrabold tracking-[0.12em] text-white shadow-md"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#4A2E1B] px-6 py-3 text-xs font-extrabold tracking-[0.12em] text-[#FAF6EE] shadow-md transition hover:bg-[#362012]"
               >
                 <MapPin className="h-4 w-4" />
                 VISIT &amp; ENQUIRY
@@ -825,6 +862,7 @@ export default function App() {
 
       {/* Sticky Bottom-Right WhatsApp, Phone & Instagram Dock */}
       <FloatingContactDock />
-    </main>
+      </motion.main>
+    </>
   );
 }
