@@ -6,10 +6,9 @@ const U = (id, w = 800) =>
   `https://images.unsplash.com/${id}?w=${w}&q=80&auto=format&fit=crop`;
 
 window.SITE = {
-  phone: "919676498396",
+  phone: "918897705522",
 
-  // TODO(client): replace with the real Instagram handle
-  instagram: "machascoffeeandkitchen",
+  instagram: "machasrestaurant",
 
   /* ---------- Featured Hero Live Reels ---------- */
   heroReels: [

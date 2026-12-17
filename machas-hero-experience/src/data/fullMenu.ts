@@ -27,8 +27,8 @@ export const FULL_MENU: MenuCategoryGroup[] = [
     roman: 'I',
     tagline: 'Warm broths, crispy small plates, and fiery Telugu & Pan-Asian starters.',
     featuredPhotos: [
-      { src: '/assets/dishes/grilled-paneer.jpg', caption: 'Smoky Grilled Paneer' },
-      { src: '/assets/dishes/broccoli.jpg', caption: 'Kitchen Small Plates' },
+      { src: '/assets/dishes/signatures/3_Paneer_Velluli_Karam.png', caption: 'Paneer Velluli Karam' },
+      { src: '/assets/dishes/signatures/4_prawns.png', caption: 'Pepper Prawns Fry' },
     ],
     groups: [
       {
@@ -76,8 +76,8 @@ export const FULL_MENU: MenuCategoryGroup[] = [
     roman: 'II',
     tagline: 'Loaded cheesy bakes, creamy European pastas, and high-flame rice bowls.',
     featuredPhotos: [
-      { src: '/assets/dishes/alfredo.jpg', caption: 'Alfredo Pasta' },
-      { src: '/assets/dishes/chilli-chicken.jpg', caption: 'Chilli Chicken Rice Bowl' },
+      { src: '/assets/dishes/signatures/1_alfredo_pasta.png', caption: 'Alfredo Pasta' },
+      { src: '/assets/dishes/signatures/6_Schezwan_Chicken_Rice_Bowl.png', caption: 'Schezwan Chicken Rice Bowl' },
     ],
     groups: [
       {
@@ -120,8 +120,8 @@ export const FULL_MENU: MenuCategoryGroup[] = [
     roman: 'III',
     tagline: 'Slow-cooked Hyderabadi dum biryanis, Telangana pulaos, and comforting rice staples.',
     featuredPhotos: [
-      { src: '/assets/dishes/ballotine.jpg', caption: 'Kitchen Craft' },
-      { src: '/assets/dishes/ravioli.jpg', caption: 'Plated Fresh' },
+      { src: '/assets/dishes/signatures/7_mixed_meet_biryani.png', caption: 'Mixed Meat Biryani' },
+      { src: '/assets/dishes/signatures/8_kaju panneer.jpeg', caption: 'Kaju Paneer Biryani' },
     ],
     groups: [
       {
@@ -222,13 +222,16 @@ export const FULL_MENU: MenuCategoryGroup[] = [
           { name: 'Filter Coffee', diet: 'veg', highlight: 'South Indian OG' },
           { name: 'Black Coffee', diet: 'veg' },
           { name: 'Mocha Coffee', diet: 'veg', highlight: 'House Favorite' },
-          { name: 'Iced Mocha Coffee', diet: 'veg' },
-          { name: 'Cold Coffee', diet: 'veg' },
+          { name: 'Mocha Cold Coffee', diet: 'veg' },
+          { name: 'Classic Cold Coffee', diet: 'veg' },
           { name: 'Brownie Cold Coffee', diet: 'veg' },
-          { name: 'Ocean Cloud Coffee', diet: 'veg', highlight: 'Signature' },
-          { name: 'Pistachio Cloud Coffee', diet: 'veg', highlight: 'Signature' },
-          { name: 'Classic Cloud Coffee', diet: 'veg' },
-          { name: 'Strawberry Cloud Coffee', diet: 'veg' },
+          { name: 'Oreo Cold Coffee', diet: 'veg' },
+          { name: 'Biscoff Cold Coffee', diet: 'veg' },
+          { name: 'Ocean Coffee Cloud', diet: 'veg', highlight: 'Signature' },
+          { name: 'Classic Coffee Cloud', diet: 'veg' },
+          { name: 'Nutella Cold Coffee', diet: 'veg' },
+          { name: 'Pistachio Coffee Cloud', diet: 'veg', highlight: 'Signature' },
+          { name: 'Strawberry Coffee Cloud', diet: 'veg' },
         ],
       },
       {
@@ -246,7 +249,7 @@ export const FULL_MENU: MenuCategoryGroup[] = [
     id: 'mocktails-beverages',
     label: 'Mocktails & Beverages',
     roman: 'VI',
-    tagline: 'Freshly muddled courtyard coolers, rich hot & cold chocolates, and thick lassis.',
+    tagline: 'Freshly muddled courtyard coolers, rich hot chocolates, and thick lassis.',
     featuredPhotos: [
       { src: '/assets/dishes/watermelon-fizz.jpg', caption: 'Watermelon Lychee Fizz' },
     ],
@@ -272,7 +275,6 @@ export const FULL_MENU: MenuCategoryGroup[] = [
         items: [
           { name: 'Hot Chocolate', diet: 'veg' },
           { name: 'Pistachio Hot Chocolate', diet: 'veg', highlight: 'Signature' },
-          { name: 'Cold Chocolate', diet: 'veg' },
           { name: 'Brownie in Hot Chocolate', diet: 'veg', highlight: 'House Favorite' },
           { name: 'Buttermilk', diet: 'veg' },
           { name: 'Mango Lassi', diet: 'veg' },
@@ -292,8 +294,8 @@ export const FULL_MENU: MenuCategoryGroup[] = [
     roman: 'VII',
     tagline: 'Molten brownies, pistachio kunafas, French toast, and nostalgic sweet finishes.',
     featuredPhotos: [
-      { src: '/assets/dishes/brownie.jpg', caption: 'Brownie & Molten Cocoa' },
-      { src: '/assets/dishes/mango-mocktails.jpg', caption: 'Sweet Finishes' },
+      { src: '/assets/dishes/signatures/10_Putharekula_Ice_Cream.png', caption: 'Putharekula Ice Cream' },
+      { src: '/assets/dishes/signatures/9_three_flavour_icecream.png', caption: 'Triple Flavor Scoops' },
     ],
     groups: [
       {

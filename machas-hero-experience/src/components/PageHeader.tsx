@@ -9,6 +9,8 @@ export const APP_ROUTES = [
   { label: 'ABOUT', to: '/about' },
   { label: 'REVIEWS', to: '/reviews' },
   { label: 'COURTYARD', to: '/courtyard' },
+  { label: 'BOOKING', to: '/booking' },
+  { label: 'REELS', to: '/reels' },
 ];
 
 interface PageHeaderProps {
@@ -21,7 +23,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   onOpenMobileMenu,
 }) => {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#8F5A34]/18 bg-[#F6ECDA]/92 backdrop-blur-md">
+    <header className="relative z-40 w-full border-b border-[#8F5A34]/18 bg-[#F6ECDA]/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[72px] sm:px-10">
         {/* Logo -> Home */}
         <Link

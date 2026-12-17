@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, MapPin, Clock, Phone, Navigation, MessageCircle, Mail } from 'lucide-react';
-import { DrinkItem, MACHAS_WHATSAPP } from '../data/drinks';
+import { DrinkItem } from '../data/drinks';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../data/siteConfig';
 import { pauseScroll, resumeScroll, scrollToTarget } from '../lib/scroll-engine';
 
 interface VisitModalProps {
@@ -9,8 +10,7 @@ interface VisitModalProps {
   onClose: () => void;
 }
 
-const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=Macha%27s+Coffee+and+Kitchen+Saroornagar+Sagar+Ring+Road+Hyderabad';
+const MAPS_URL = SITE_CONFIG.mapsUrl;
 
 export const OrderModal: React.FC<VisitModalProps> = ({ drink, onClose }) => {
   useEffect(() => {
@@ -22,10 +22,13 @@ export const OrderModal: React.FC<VisitModalProps> = ({ drink, onClose }) => {
   if (!drink) return null;
 
   const handleWhatsApp = () => {
-    const message = encodeURIComponent(
-      `Hi Macha's Coffee & Kitchen! I'd like to visit and try the ${drink.name}.`,
+    window.open(
+      buildWhatsAppUrl(
+        `Hi Macha's Coffee & Kitchen! I'd like to visit and try the ${drink.name}.`,
+      ),
+      '_blank',
+      'noopener,noreferrer',
     );
-    window.open(`https://wa.me/${MACHAS_WHATSAPP}?text=${message}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -68,7 +71,7 @@ export const OrderModal: React.FC<VisitModalProps> = ({ drink, onClose }) => {
                 Macha&apos;s Coffee &amp; Kitchen
               </h2>
               <p className="mt-0.5 text-sm font-medium text-white/90">
-                Open Daily · 10:00 AM – 10:30 PM
+                Open Daily · 11:00 AM – 11:00 PM
               </p>
             </div>
             <button
@@ -99,17 +102,17 @@ export const OrderModal: React.FC<VisitModalProps> = ({ drink, onClose }) => {
               <div className="flex items-center gap-2 rounded-xl border border-[#4A2E1B]/14 bg-white/70 px-3.5 py-3 text-[#2C1B10]/80">
                 <Clock className="h-4 w-4 shrink-0 text-[#4A2E1B]" />
                 <div>
-                  <p className="font-bold text-[#2C1B10]">10 AM – 10:30 PM</p>
+                  <p className="font-bold text-[#2C1B10]">11 AM – 11 PM</p>
                   <p className="text-[11px] text-[#2C1B10]/55">Mon – Sun</p>
                 </div>
               </div>
               <a
-                href="tel:+919676498396"
+                href="tel:+918897705522"
                 className="flex items-center gap-2 rounded-xl border border-[#4A2E1B]/14 bg-white/70 px-3.5 py-3 text-[#2C1B10]/80 transition hover:border-[#4A2E1B]"
               >
                 <Phone className="h-4 w-4 shrink-0 text-[#4A2E1B]" />
                 <div>
-                  <p className="font-bold text-[#2C1B10]">+91 96764 98396</p>
+                  <p className="font-bold text-[#2C1B10]">+91 88977 05522</p>
                   <p className="text-[11px] text-[#2C1B10]/55">Tap to call</p>
                 </div>
               </a>

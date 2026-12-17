@@ -61,11 +61,11 @@ export const AboutSection: React.FC = () => {
             <div ref={leftPhotoRef} className="relative flex items-start gap-2.5 will-change-transform">
               <div className="w-full overflow-hidden rounded-[2px] bg-[#C9B393]/40 p-1.5">
                 <img
-                  src="/assets/cafe/2.jpeg"
-                  alt="Macha's open-air courtyard under warm bamboo pergolas at dusk"
+                  src="/assets/open_sitting.png"
+                  alt="Macha's open-air bamboo courtyard lounge seating with glowing Macha's sign at night"
                   loading="lazy"
                   decoding="async"
-                  className="cafe-photo-grade aspect-[4/4.4] max-h-[410px] w-full object-cover object-[50%_62%]"
+                  className="cafe-photo-grade aspect-[4/4.4] max-h-[410px] w-full object-cover object-[52%_58%]"
                 />
               </div>
               <span
@@ -92,9 +92,24 @@ export const AboutSection: React.FC = () => {
             <p className="mt-4 text-sm leading-[1.72] text-[#2C1B10]/80 sm:text-[14.5px]">
               So our kitchen refuses to choose between craft and comfort. Hand-sealed European
               ravioli and French ballotine leave the same pass as smoky grilled paneer, broccoli
-              cheese pepper, and our original Indo-Chinese chilli chicken rice bowl — always paired
-              with a slow pour from the bar.
+              cheese pepper, and our original Indo-Chinese chilli chicken rice bowl — built for
+              quiet daytime workspace hours, warm family dinners, corporate mixers, and courtyard
+              celebrations alike.
             </p>
+
+            {/* Spaces & Occasions tags */}
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {['Party Venue', 'Family Gatherings', 'Corporate Events', 'Café Workspace'].map(
+                (label) => (
+                  <span
+                    key={label}
+                    className="font-mono-readout rounded-full border border-[#4A2E1B]/22 bg-[#FAF6EE]/85 px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#4A2E1B]"
+                  >
+                    {label}
+                  </span>
+                ),
+              )}
+            </div>
 
             {/* Ink-seal sign-off */}
             <div className="mt-5 flex items-center gap-3.5 border-t border-[#4A2E1B]/18 pt-4">
@@ -119,15 +134,15 @@ export const AboutSection: React.FC = () => {
             <div ref={rightPhotoRef} className="will-change-transform">
               <div className="overflow-hidden rounded-[2px] bg-[#C9B393]/40 p-1.5">
                 <img
-                  src="/assets/cafe/11.jpeg"
-                  alt="Macha's bamboo-walled sunset courtyard booth with marble table"
+                  src="/assets/cafe/17.jpeg"
+                  alt="Macha's indoor café lounge with backlit wall arches, warm pendant lamp, and wooden cane seating"
                   loading="lazy"
                   decoding="async"
-                  className="cafe-photo-grade aspect-[16/10] max-h-[240px] w-full object-cover object-[50%_74%]"
+                  className="cafe-photo-grade aspect-[16/10] max-h-[240px] w-full object-cover object-[50%_78%]"
                 />
               </div>
               <p className="font-mono-readout mt-2 flex items-center justify-between text-[9px] uppercase tracking-[0.18em] text-[#4A2E1B]/60">
-                <span>FIG. 02 — MACHA&apos;S SUNSET BOOTH</span>
+                <span>FIG. 02 — INDOOR LOUNGE CORNER</span>
                 <span>06:30 PM</span>
               </p>
             </div>
@@ -145,10 +160,10 @@ export const AboutSection: React.FC = () => {
 
               <div>
                 <dt className="font-serif-accent text-3xl font-medium leading-none tracking-[-0.02em] text-[#4A2E1B] tabular-nums">
-                  12.5h
+                  12h
                 </dt>
                 <dd className="mt-1.5 text-[11px] leading-snug text-[#2C1B10]/70">
-                  Open every single day, 10 AM to 10:30 PM
+                  Open every single day, 11 AM to 11 PM
                 </dd>
               </div>
             </dl>

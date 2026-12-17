@@ -179,7 +179,7 @@ export const COURTYARD_SPOTS: CourtyardSpot[] = [
     id: 'starlit-entrance',
     title: 'Starlit 1st-Floor Entrance',
     subtitle: 'Glowing palm signpost & lit archway beside Star Zudio',
-    image: '/assets/cafe/14.jpeg',
+    image: '/assets/cafe/13.jpeg',
     objectPosition: '50% 62%',
     mood: 'Arrival',
   },

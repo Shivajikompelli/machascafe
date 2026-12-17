@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Link,
   NavLink,
@@ -18,21 +18,45 @@ import {
 } from 'framer-motion';
 import { MapPin, Coffee, Sparkles, Star, Menu, X } from 'lucide-react';
 import { DRINKS, DrinkItem } from './data/drinks';
-import { OrderModal } from './components/OrderModal';
-import { KitchenAlbum } from './components/KitchenAlbum';
-import { AboutSection } from './components/AboutSection';
-import { SignatureDishes } from './components/SignatureDishes';
-import { MenuSection } from './components/MenuSection';
-import {
-  CourtyardAndReviews,
-  CourtyardSection,
-  ReviewsSection,
-} from './components/CourtyardAndReviews';
-import { VisitFooter } from './components/VisitFooter';
 import { FloatingContactDock } from './components/FloatingContactDock';
 import { IntroMascotExperience } from './components/IntroMascotExperience';
 import { APP_ROUTES, PageHeader } from './components/PageHeader';
 import { startScroll, resetScrollTop, pauseScroll, resumeScroll } from './lib/scroll-engine';
+
+const OrderModal = lazy(() =>
+  import('./components/OrderModal').then((m) => ({ default: m.OrderModal })),
+);
+const KitchenAlbum = lazy(() =>
+  import('./components/KitchenAlbum').then((m) => ({ default: m.KitchenAlbum })),
+);
+const AboutSection = lazy(() =>
+  import('./components/AboutSection').then((m) => ({ default: m.AboutSection })),
+);
+const SignatureDishes = lazy(() =>
+  import('./components/SignatureDishes').then((m) => ({ default: m.SignatureDishes })),
+);
+const MenuSection = lazy(() =>
+  import('./components/MenuSection').then((m) => ({ default: m.MenuSection })),
+);
+const CourtyardSection = lazy(() =>
+  import('./components/CourtyardAndReviews').then((m) => ({ default: m.CourtyardSection })),
+);
+const ReviewsSection = lazy(() =>
+  import('./components/CourtyardAndReviews').then((m) => ({ default: m.ReviewsSection })),
+);
+const InstagramReelsSection = lazy(() =>
+  import('./components/InstagramReelsSection').then((m) => ({
+    default: m.InstagramReelsSection,
+  })),
+);
+const SpacesAndEventsSection = lazy(() =>
+  import('./components/SpacesAndEventsSection').then((m) => ({
+    default: m.SpacesAndEventsSection,
+  })),
+);
+const VisitFooter = lazy(() =>
+  import('./components/VisitFooter').then((m) => ({ default: m.VisitFooter })),
+);
 
 const SLOTS = [-2, -1, 0, 1, 2] as const;
 
@@ -52,6 +76,7 @@ export default function App() {
   const [orderDrink, setOrderDrink] = useState<DrinkItem | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [heroInView, setHeroInView] = useState(true);
+  const [scrolledPastHeader, setScrolledPastHeader] = useState(false);
   const [activeHomeRoute, setActiveHomeRoute] = useState<string>('/');
   const [introDone, setIntroDone] = useState(false);
   const heroRef = useRef<HTMLDivElement | null>(null);
@@ -73,14 +98,12 @@ export default function App() {
       { id: 'about', route: '/about' },
       { id: 'reviews', route: '/reviews' },
       { id: 'courtyard', route: '/courtyard' },
+      { id: 'spaces', route: '/booking' },
+      { id: 'reels', route: '/reels' },
       { id: 'visit', route: '/visit' },
     ];
 
-    const elements = sectionMap
-      .map((s) => ({ el: document.getElementById(s.id), route: s.route }))
-      .filter((item): item is { el: HTMLElement; route: string } => item.el !== null);
-
-    if (elements.length === 0) return;
+    const observed = new Map<Element, string>();
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -88,14 +111,30 @@ export default function App() {
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (!visible) return;
-        const match = elements.find((item) => item.el === visible.target);
-        if (match) setActiveHomeRoute(match.route);
+        const route = observed.get(visible.target);
+        if (route) setActiveHomeRoute(route);
       },
       { rootMargin: '-30% 0px -45% 0px', threshold: [0.05, 0.25, 0.5] },
     );
 
-    elements.forEach(({ el }) => io.observe(el));
-    return () => io.disconnect();
+    const syncSections = () => {
+      sectionMap.forEach(({ id, route }) => {
+        const el = document.getElementById(id);
+        if (el && !observed.has(el)) {
+          observed.set(el, route);
+          io.observe(el);
+        }
+      });
+    };
+
+    syncSections();
+    const mo = new MutationObserver(syncSections);
+    mo.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mo.disconnect();
+      io.disconnect();
+    };
   }, [isHome]);
 
   const activeIndex = wrapIndex(step, DRINKS.length);
@@ -105,12 +144,6 @@ export default function App() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24 });
-  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24 });
-
-  const beansNearX = useTransform(smoothX, [-0.5, 0.5], [16, -16]);
-  const beansNearY = useTransform(smoothY, [-0.5, 0.5], [12, -12]);
-  const beansFarX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
-  const beansFarY = useTransform(smoothY, [-0.5, 0.5], [-8, 8]);
   const wordX = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
 
   const goNext = useCallback(() => setStep((s) => s + 1), []);
@@ -134,15 +167,43 @@ export default function App() {
       setHeroInView(false);
       return;
     }
-    const el = heroRef.current;
-    if (!el) return;
-    setHeroInView(true);
+
+    let observedEl: HTMLElement | null = null;
     const io = new IntersectionObserver(
       ([entry]) => setHeroInView(entry.isIntersecting),
       { threshold: 0.15 },
     );
-    io.observe(el);
-    return () => io.disconnect();
+
+    const attach = () => {
+      const el = heroRef.current ?? document.getElementById('hero');
+      if (el && el !== observedEl) {
+        if (observedEl) io.unobserve(observedEl);
+        observedEl = el;
+        io.observe(el);
+      }
+    };
+
+    setHeroInView(true);
+    attach();
+    const mo = new MutationObserver(attach);
+    mo.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mo.disconnect();
+      io.disconnect();
+    };
+  }, [isHome]);
+
+  // Track scroll past inner page header so the top-right 3-bars button appears cleanly
+  useEffect(() => {
+    if (isHome) {
+      setScrolledPastHeader(false);
+      return;
+    }
+    const onScroll = () => setScrolledPastHeader(window.scrollY > 80);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, [isHome]);
 
   // Lock background scroll when mobile menu drawer is open
@@ -240,16 +301,6 @@ export default function App() {
       zIndex: 12,
     };
   };
-
-  const beanAsset =
-    activeDrink.botanical === 'spices'
-      ? '/assets/botanicals-spices.png'
-      : '/assets/botanicals-beans.png';
-
-  const secondaryBotanical =
-    activeDrink.botanical === 'both'
-      ? '/assets/botanicals-spices.png'
-      : beanAsset;
 
   const heroBlock = (
     <div
@@ -391,49 +442,6 @@ export default function App() {
               </motion.h1>
             </AnimatePresence>
           </motion.div>
-
-          {/* Floating Botanicals / Roasted Coffee Beans (Background & Mid-ground depth) */}
-          <motion.img
-            src={beanAsset}
-            alt=""
-            aria-hidden="true"
-            style={{ x: beansFarX, y: beansFarY }}
-            animate={{
-              rotate: [-14 + step * 18, -8 + step * 18, -14 + step * 18],
-            }}
-            transition={{
-              rotate: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
-            }}
-            className="botanical-shadow pointer-events-none absolute left-[12%] top-[13%] z-[15] w-16 opacity-90 sm:left-[16%] sm:top-[6%] sm:w-20 md:w-24"
-          />
-
-          <motion.img
-            src={secondaryBotanical}
-            alt=""
-            aria-hidden="true"
-            style={{ x: beansNearX, y: beansNearY }}
-            animate={{
-              rotate: [22 - step * 20, 30 - step * 20, 22 - step * 20],
-            }}
-            transition={{
-              rotate: { duration: 7, repeat: Infinity, ease: 'easeInOut' },
-            }}
-            className="botanical-shadow pointer-events-none absolute right-[10%] top-[55%] z-[20] w-14 opacity-95 sm:right-[20%] sm:top-[52%] sm:w-20 md:w-24"
-          />
-
-          <motion.img
-            src={beanAsset}
-            alt=""
-            aria-hidden="true"
-            style={{ x: beansNearX, y: beansFarY }}
-            animate={{
-              rotate: [48 + step * 15, 40 + step * 15, 48 + step * 15],
-            }}
-            transition={{
-              rotate: { duration: 5.5, repeat: Infinity, ease: 'easeInOut' },
-            }}
-            className="botanical-shadow pointer-events-none absolute bottom-[22%] left-[18%] z-[20] hidden w-16 opacity-90 sm:block md:left-[26%] md:w-20"
-          />
 
           {/* Infinite Spring-Physics 3-Drink Carousel Belt (anchored to bottom so cups tuck into white arch) */}
           <div className="relative flex h-[340px] w-full items-end justify-center sm:h-[420px] lg:h-[490px]">
@@ -649,45 +657,22 @@ export default function App() {
         />
       )}
 
-      {/* Floating Pill Nav on Home once scrolled past Hero */}
+      {/* Floating Top-Right 3-Bars Menu Trigger (replaces sticky nav bar once scrolled) */}
       <AnimatePresence>
-        {isHome && !heroInView && (
-          <motion.nav
-            aria-label="Page navigation"
-            initial={{ y: -24, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -24, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed left-1/2 top-4 z-40 hidden -translate-x-1/2 items-center gap-1 rounded-full bg-[#F6ECDA]/94 p-1.5 shadow-lg shadow-[#2C1B10]/14 ring-1 ring-[#8F5A34]/20 backdrop-blur-md md:flex"
+        {((isHome && !heroInView) || (!isHome && scrolledPastHeader)) && !mobileMenuOpen && (
+          <motion.button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open navigation menu"
+            aria-expanded={mobileMenuOpen}
+            initial={{ scale: 0.85, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.85, opacity: 0 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed right-4 top-4 z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#F6ECDA]/94 text-[#4A2E1B] shadow-lg shadow-[#2C1B10]/16 ring-1 ring-[#8F5A34]/25 backdrop-blur-md transition hover:scale-105 hover:bg-[#4A2E1B] hover:text-[#FAF3E6] active:scale-95 sm:right-6 sm:top-5 sm:h-12 sm:w-12"
           >
-            {APP_ROUTES.map((route) => {
-              const isCurrent = activeHomeRoute === route.to;
-              return (
-                <NavLink
-                  key={route.to}
-                  to={route.to}
-                  end={route.to === '/'}
-                  className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] transition ${
-                    isCurrent
-                      ? 'bg-[#4A2E1B] text-[#FAF3E6]'
-                      : 'text-[#2C1B10]/78 hover:bg-[#E4CFA9] hover:text-[#4A2E1B]'
-                  }`}
-                >
-                  {route.label}
-                </NavLink>
-              );
-            })}
-            <NavLink
-              to="/visit"
-              className={`ml-1 rounded-full px-4 py-1.5 text-[11px] font-bold tracking-[0.12em] transition ${
-                activeHomeRoute === '/visit'
-                  ? 'bg-[#4A2E1B] text-[#FAF3E6]'
-                  : 'border border-[#4A2E1B]/30 text-[#4A2E1B] hover:bg-[#E4CFA9]'
-              }`}
-            >
-              VISIT US
-            </NavLink>
-          </motion.nav>
+            <Menu className="h-5 w-5" />
+          </motion.button>
         )}
       </AnimatePresence>
 
@@ -707,80 +692,110 @@ export default function App() {
           element={
             <>
               {heroBlock}
-              <KitchenAlbum onVisitClick={() => navigate('/visit')} />
-              <SignatureDishes />
-              <MenuSection />
-              <AboutSection />
-              <ReviewsSection />
-              <CourtyardSection />
-              <VisitFooter />
+              <Suspense fallback={null}>
+                <KitchenAlbum onVisitClick={() => navigate('/visit')} />
+                <SignatureDishes />
+                <MenuSection />
+                <AboutSection />
+                <ReviewsSection />
+                <CourtyardSection />
+                <SpacesAndEventsSection />
+                <InstagramReelsSection />
+                <VisitFooter />
+              </Suspense>
             </>
           }
         />
         <Route
           path="/album"
           element={
-            <>
+            <Suspense fallback={null}>
               <KitchenAlbum onVisitClick={() => navigate('/visit')} />
               <VisitFooter />
-            </>
+            </Suspense>
           }
         />
         <Route
           path="/about"
           element={
-            <>
+            <Suspense fallback={null}>
               <AboutSection />
               <VisitFooter />
-            </>
+            </Suspense>
           }
         />
         <Route
           path="/signatures"
           element={
-            <>
+            <Suspense fallback={null}>
               <SignatureDishes />
               <VisitFooter />
-            </>
+            </Suspense>
           }
         />
         <Route
           path="/menu"
           element={
-            <>
+            <Suspense fallback={null}>
               <MenuSection />
               <VisitFooter />
-            </>
+            </Suspense>
           }
         />
         <Route
           path="/reviews"
           element={
-            <>
+            <Suspense fallback={null}>
               <ReviewsSection />
               <VisitFooter />
-            </>
+            </Suspense>
           }
         />
         <Route
           path="/courtyard"
           element={
-            <>
+            <Suspense fallback={null}>
               <CourtyardSection />
+              <SpacesAndEventsSection />
               <VisitFooter />
-            </>
+            </Suspense>
           }
         />
-        <Route path="/visit" element={<VisitFooter />} />
+        <Route
+          path="/booking"
+          element={
+            <Suspense fallback={null}>
+              <SpacesAndEventsSection />
+              <VisitFooter />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/reels"
+          element={
+            <Suspense fallback={null}>
+              <InstagramReelsSection />
+              <VisitFooter />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/visit"
+          element={
+            <Suspense fallback={null}>
+              <VisitFooter />
+            </Suspense>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </motion.div>
 
-      {/* Mobile Navigation Drawer (Routes directly to pages) */}
+      {/* Navigation Drawer (Desktop & Mobile — opened via top-right 3-bars icon) */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -789,7 +804,7 @@ export default function App() {
             <motion.div
               role="dialog"
               aria-modal="true"
-              aria-label="Mobile navigation"
+              aria-label="Site navigation"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
@@ -830,13 +845,14 @@ export default function App() {
                       to={route.to}
                       end={route.to === '/'}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={({ isActive }) =>
-                        `flex min-h-[48px] items-center rounded-xl px-3 text-sm font-bold tracking-[0.1em] transition ${
-                          isActive
+                      className={({ isActive }) => {
+                        const highlighted = isHome ? activeHomeRoute === route.to : isActive;
+                        return `flex min-h-[48px] items-center rounded-xl px-3 text-sm font-bold tracking-[0.1em] transition ${
+                          highlighted
                             ? 'bg-[#4A2E1B] text-[#FAF6EE]'
                             : 'text-[#2C1B10] hover:bg-[#EAE0D0] hover:text-[#4A2E1B]'
-                        }`
-                      }
+                        }`;
+                      }}
                     >
                       {route.label}
                     </NavLink>
@@ -858,7 +874,9 @@ export default function App() {
       </AnimatePresence>
 
       {/* Visit Macha's Quick Modal */}
-      <OrderModal drink={orderDrink} onClose={() => setOrderDrink(null)} />
+      <Suspense fallback={null}>
+        <OrderModal drink={orderDrink} onClose={() => setOrderDrink(null)} />
+      </Suspense>
 
       {/* Sticky Bottom-Right WhatsApp, Phone & Instagram Dock */}
       <FloatingContactDock />

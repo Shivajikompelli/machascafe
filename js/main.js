@@ -12,7 +12,7 @@
 
   $("#year").textContent = new Date().getFullYear();
 
-  /* ---------- Live Open / Closed Status (10:00 – 22:30 IST) ---------- */
+  /* ---------- Live Open / Closed Status (11:00 – 23:00 IST) ---------- */
   const istMinutes = () => {
     const [h, m] = new Intl.DateTimeFormat("en-GB", {
       hour: "2-digit",
@@ -25,13 +25,13 @@
 
   function updateStatus() {
     const m = istMinutes();
-    const open = 10 * 60;
-    const close = 22 * 60 + 30;
+    const open = 11 * 60;
+    const close = 23 * 60;
     const el = $("#openStatus");
     const isOpen = m >= open && m < close;
     el.classList.toggle("is-open", isOpen);
     el.classList.toggle("is-closed", !isOpen);
-    let label = isOpen ? "Open now · Till 10:30 PM" : "Closed · Opens 10:00 AM";
+    let label = isOpen ? "Open now · Till 11:00 PM" : "Closed · Opens 11:00 AM";
     if (isOpen && close - m <= 45) label = `Closing soon · ${close - m} min`;
     el.querySelector("b").textContent = label;
     el.title = label;

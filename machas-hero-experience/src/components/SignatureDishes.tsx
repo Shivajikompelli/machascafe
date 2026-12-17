@@ -8,6 +8,7 @@ interface DishCardData {
   name: string;
   desc: string;
   image: string;
+  fit?: 'contain' | 'cover';
 }
 
 interface SignatureCombo {
@@ -25,10 +26,10 @@ interface SignatureCombo {
   rightDrink: DishCardData;
 }
 
-const COMBOS: SignatureCombo[] = [
+const SIGNATURE_SETS: SignatureCombo[] = [
   {
-    id: 'european-bar',
-    label: 'Combo 01 · European Craft',
+    id: 'european-craft',
+    label: 'Signature Dishes 01 · European Craft',
     topColor: '#4A2E1B',
     topPlateBg: '#362012',
     topAccent: '#E7D5BC',
@@ -37,32 +38,34 @@ const COMBOS: SignatureCombo[] = [
     bottomAccent: '#FAF6EE',
     topDish: {
       num: '01.',
-      name: 'European Ravioli',
-      desc: 'Hand-sealed pasta, tomato reduction & pomegranate',
-      image: '/assets/dishes/ravioli.jpg',
+      name: 'Alfredo Pasta',
+      desc: 'Creamy parmesan penne, olives & toasted garlic bread',
+      image: '/assets/dishes/signatures/1_alfredo_pasta.png',
+      fit: 'contain',
     },
     bottomDish: {
       num: '02.',
       name: 'French Ballotine',
       desc: 'Poached & golden-seared over herb cream velouté',
-      image: '/assets/dishes/ballotine.jpg',
+      image: '/assets/dishes/signatures/2_ballotine.png',
+      fit: 'contain',
     },
     leftDrink: {
-      num: '03.',
-      name: 'Ceremonial Matcha',
-      desc: 'Whisked matcha, velvety chilled milk & ice',
-      image: '/assets/iced-matcha.png',
+      num: '01.',
+      name: 'Watermelon Lychee Fizz',
+      desc: 'Pressed watermelon, floral lychee, mint & lime',
+      image: '/assets/dishes/mocktails/Watermelon_Lychee_Fizz.png',
     },
     rightDrink: {
-      num: '04.',
-      name: 'Signature Coffee',
-      desc: 'Fresh house espresso, rich golden crema',
-      image: '/assets/cup.png',
+      num: '02.',
+      name: 'Lychee Rose Bliss',
+      desc: 'Fragrant rose nectar, chilled lychee & crushed ice',
+      image: '/assets/dishes/mocktails/lychee_rose.png',
     },
   },
   {
-    id: 'grill-wok',
-    label: 'Combo 02 · Grill & Wok',
+    id: 'spice-and-sea',
+    label: 'Signature Dishes 02 · Spice & Sea',
     topColor: '#634128',
     topPlateBg: '#4A2E1B',
     topAccent: '#EFE0CA',
@@ -70,33 +73,35 @@ const COMBOS: SignatureCombo[] = [
     bottomPlateBg: '#784A27',
     bottomAccent: '#FAF6EE',
     topDish: {
-      num: '01.',
-      name: 'Smoky Grilled Paneer',
-      desc: 'Spice-marinated cottage cheese, open-flame char',
-      image: '/assets/dishes/grilled-paneer.jpg',
+      num: '03.',
+      name: 'Paneer Velluli Karam',
+      desc: 'Fiery garlic-chili tossed cottage cheese, Telugu style',
+      image: '/assets/dishes/signatures/3_Paneer_Velluli_Karam.png',
+      fit: 'contain',
     },
     bottomDish: {
-      num: '02.',
-      name: 'Chilli Chicken Bowl',
-      desc: "Macha's OG wok-tossed rice & saucy chilli chicken",
-      image: '/assets/dishes/chilli-chicken.jpg',
+      num: '04.',
+      name: 'Pepper Prawns Fry',
+      desc: 'Crisp pan-tossed prawns glazed in cracked black pepper',
+      image: '/assets/dishes/signatures/4_prawns.png',
+      fit: 'contain',
     },
     leftDrink: {
       num: '03.',
-      name: 'Single Estate Cold Brew',
-      desc: '16-hour slow steep served over hand-cut ice',
-      image: '/assets/cold-brew.png',
+      name: 'Blue Lagoon',
+      desc: 'Sparkling citrus cooler with zesty blue curaçao notes',
+      image: '/assets/dishes/mocktails/Blue_Lagoon.png',
     },
     rightDrink: {
       num: '04.',
-      name: 'Brass Davara Kaapi',
-      desc: 'Frothy high-pour South Indian filter coffee',
-      image: '/assets/kaapi-brass.png',
+      name: 'Virgin Mojito',
+      desc: 'Muddled garden mint, fresh lime & sparkling soda',
+      image: '/assets/dishes/mocktails/Virgin_Mojito.png',
     },
   },
   {
-    id: 'creamy-comfort',
-    label: 'Combo 03 · Comfort Plates',
+    id: 'wok-and-bowls',
+    label: 'Signature Dishes 03 · Wok & Bowls',
     topColor: '#3B2415',
     topPlateBg: '#2C1B10',
     topAccent: '#DFC9A8',
@@ -104,33 +109,35 @@ const COMBOS: SignatureCombo[] = [
     bottomPlateBg: '#805E3C',
     bottomAccent: '#FAF6EE',
     topDish: {
-      num: '01.',
-      name: 'Alfredo Pasta',
-      desc: 'Silky parmesan penne, olives & toasted garlic bread',
-      image: '/assets/dishes/alfredo.jpg',
+      num: '05.',
+      name: 'Mexican Veggies Rice Bowl',
+      desc: 'Spiced Mexican veggies layered over herbed rice',
+      image: '/assets/dishes/signatures/5_Mexican_Veggies_Rice_Bowl.png',
+      fit: 'contain',
     },
     bottomDish: {
-      num: '02.',
-      name: 'Broccoli Cheese Pepper',
-      desc: 'Tender florets folded in aged cheddar cream',
-      image: '/assets/dishes/broccoli.jpg',
+      num: '06.',
+      name: 'Schezwan Chicken Rice Bowl',
+      desc: 'Wok-tossed Schezwan chicken over aromatic fried rice',
+      image: '/assets/dishes/signatures/6_Schezwan_Chicken_Rice_Bowl.png',
+      fit: 'contain',
     },
     leftDrink: {
-      num: '03.',
-      name: 'Signature Coffee',
-      desc: 'Fresh house espresso, rich golden crema',
-      image: '/assets/cup.png',
+      num: '05.',
+      name: 'Green Apple Mint Sprinkler',
+      desc: 'Crisp green apple fizz with cool crushed mint',
+      image: '/assets/dishes/mocktails/Green Apple Mint Sprinkler.png',
     },
     rightDrink: {
-      num: '04.',
-      name: 'Ceremonial Matcha',
-      desc: 'Whisked matcha, velvety chilled milk & ice',
-      image: '/assets/iced-matcha.png',
+      num: '06.',
+      name: 'Fresh Lemonade',
+      desc: 'Hand-squeezed lemon refresher poured over crystal ice',
+      image: '/assets/dishes/mocktails/Fresh_Lemonade.png',
     },
   },
   {
-    id: 'sweet-finishes',
-    label: 'Combo 04 · Sweet Finishes',
+    id: 'royal-feast',
+    label: 'Signature Dishes 04 · Royal Feast',
     topColor: '#7A4A2A',
     topPlateBg: '#5C361D',
     topAccent: '#F5E4CE',
@@ -138,28 +145,66 @@ const COMBOS: SignatureCombo[] = [
     bottomPlateBg: '#362012',
     bottomAccent: '#E7D5BC',
     topDish: {
-      num: '01.',
-      name: 'Chocolate with Brownie',
-      desc: 'Warm molten dark chocolate over fudgy brownie',
-      image: '/assets/dishes/brownie.jpg',
+      num: '07.',
+      name: 'Mixed Meat Biryani',
+      desc: 'Slow-cooked Hyderabadi dum biryani with tender mixed meats',
+      image: '/assets/dishes/signatures/7_mixed_meet_biryani.png',
+      fit: 'contain',
     },
     bottomDish: {
-      num: '02.',
-      name: 'Creamy Mango Dessert',
-      desc: 'Fresh diced mango, whipped cream & pistachios',
-      image: '/assets/dishes/mango-mocktails.jpg',
+      num: '08.',
+      name: 'Kaju Paneer Biryani',
+      desc: 'Roasted cashews & soft paneer layered in fragrant basmati',
+      image: '/assets/dishes/signatures/8_kaju panneer.jpeg',
+      fit: 'cover',
     },
     leftDrink: {
-      num: '03.',
-      name: 'Brass Davara Kaapi',
-      desc: 'Frothy high-pour South Indian filter coffee',
-      image: '/assets/kaapi-brass.png',
+      num: '07.',
+      name: 'Orange Iced Tea',
+      desc: 'Brewed iced tea infused with bright Valencia orange',
+      image: '/assets/dishes/mocktails/Orange_Ice_Tea.png',
     },
     rightDrink: {
-      num: '04.',
-      name: 'Single Estate Cold Brew',
-      desc: '16-hour slow steep served over hand-cut ice',
-      image: '/assets/cold-brew.png',
+      num: '08.',
+      name: 'Sunrise Delight',
+      desc: 'Layered tropical citrus & grenadine sunset cooler',
+      image: '/assets/dishes/mocktails/Sunrise_Delight.png',
+    },
+  },
+  {
+    id: 'sweet-classics',
+    label: 'Signature Dishes 05 · Sweet Classics',
+    topColor: '#5C3820',
+    topPlateBg: '#422614',
+    topAccent: '#F2E0C8',
+    bottomColor: '#8F5A34',
+    bottomPlateBg: '#6B4224',
+    bottomAccent: '#FAF6EE',
+    topDish: {
+      num: '09.',
+      name: 'Triple Flavor Scoops',
+      desc: 'Three classic artisanal ice cream scoops served chilled',
+      image: '/assets/dishes/signatures/9_three_flavour_icecream.png',
+      fit: 'contain',
+    },
+    bottomDish: {
+      num: '10.',
+      name: 'Putharekula Ice Cream',
+      desc: 'Crisp Andhra paper-sweet wrapped around creamy ice cream',
+      image: '/assets/dishes/signatures/10_Putharekula_Ice_Cream.png',
+      fit: 'contain',
+    },
+    leftDrink: {
+      num: '09.',
+      name: 'Virgin Blueberry',
+      desc: 'Tangy wild blueberry crush topped with sparkling chill',
+      image: '/assets/dishes/mocktails/Virgin_Blueberry.png',
+    },
+    rightDrink: {
+      num: '10.',
+      name: 'Summer Rose',
+      desc: 'Silky floral rose cooler crafted for warm evenings',
+      image: '/assets/dishes/mocktails/Summer_Rose.png',
     },
   },
 ];
@@ -169,15 +214,15 @@ export const SignatureDishes: React.FC = () => {
   const inView = useInView(sectionRef, { amount: 0.35, once: false });
   const [comboIdx, setComboIdx] = useState(0);
 
-  const combo = COMBOS[comboIdx];
+  const combo = SIGNATURE_SETS[comboIdx];
 
-  // Auto-cycle through all 4 signature combos every 5 seconds while in view
+  // Auto-cycle through all 5 signature dish showcases every 5 seconds while in view
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || !inView) return;
 
     const timer = window.setInterval(() => {
-      setComboIdx((i) => (i + 1) % COMBOS.length);
+      setComboIdx((i) => (i + 1) % SIGNATURE_SETS.length);
     }, 5200);
 
     return () => window.clearInterval(timer);
@@ -250,7 +295,11 @@ export const SignatureDishes: React.FC = () => {
                     alt={combo.topDish.name}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full rotate-[28deg] scale-115 object-cover"
+                    className={`h-full w-full rotate-[28deg] ${
+                      combo.topDish.fit === 'cover'
+                        ? 'scale-105 object-cover'
+                        : 'p-1.5 object-contain'
+                    }`}
                   />
                 </motion.div>
 
@@ -300,7 +349,11 @@ export const SignatureDishes: React.FC = () => {
                     alt={combo.bottomDish.name}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full rotate-[28deg] scale-115 object-cover"
+                    className={`h-full w-full rotate-[28deg] ${
+                      combo.bottomDish.fit === 'cover'
+                        ? 'scale-105 object-cover'
+                        : 'p-1.5 object-contain'
+                    }`}
                   />
                 </motion.div>
 
@@ -400,10 +453,10 @@ export const SignatureDishes: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* -------- BOTTOM-LEFT: SUBTLE 4-COMBO INDICATOR PILLS -------- */}
+      {/* -------- BOTTOM-LEFT: SUBTLE 5-SLIDE INDICATOR PILLS -------- */}
       <div className="absolute bottom-5 left-5 z-30 flex items-center gap-3 sm:bottom-7 sm:left-10 lg:left-14">
         <div className="flex items-center gap-1.5">
-          {COMBOS.map((c, idx) => (
+          {SIGNATURE_SETS.map((c, idx) => (
             <button
               key={c.id}
               type="button"
@@ -430,7 +483,7 @@ export const SignatureDishes: React.FC = () => {
           MACHA&apos;S COFFEE &amp; KITCHEN
         </p>
         <p className="mt-0.5 text-[10px] text-[#2C1B10]/60">
-          Beside Star Zudio, Sagar Ring Road · Daily 10 AM – 10:30 PM
+          Beside Star Zudio, Sagar Ring Road · Daily 11 AM – 11 PM
         </p>
       </div>
     </section>

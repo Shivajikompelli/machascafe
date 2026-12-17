@@ -232,7 +232,7 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
               </span>
             </div>
 
-            <div className="hidden items-center gap-2 sm:flex">
+            <div className="mr-14 hidden items-center gap-2 sm:mr-16 sm:flex">
               <button
                 type="button"
                 onClick={() => nudgeScroll(-1)}
@@ -479,7 +479,7 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
                   </h3>
                   <p className="mt-1 line-clamp-3 text-xs leading-[1.55] text-[#2C1B10]/75 lg:text-[13px] xl:line-clamp-none">
                     Beside Star Zudio, near Sagar Ring Road. Walk in for dine-in, drive-through, or
-                    curbside pickup daily from 10 AM to 10:30 PM.
+                    curbside pickup daily from 11 AM to 11 PM.
                   </p>
                   <div className="mt-3">
                     <button

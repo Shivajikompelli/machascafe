@@ -128,7 +128,10 @@ const BOOK_SPREADS: BookSpread[] = [
       pageNumber: '05',
       eyebrow: 'Non-Vegetarian',
       title: 'Non-Veg Cheesas & Bowls',
-      photo: { src: '/assets/dishes/chilli-chicken.jpg', caption: 'Chilli Chicken Rice Bowl · The OG' },
+      photo: {
+        src: '/assets/dishes/signatures/6_Schezwan_Chicken_Rice_Bowl.png',
+        caption: 'Schezwan Chicken Rice Bowl',
+      },
       sections: [
         {
           heading: 'Cheesas',
@@ -184,7 +187,10 @@ const BOOK_SPREADS: BookSpread[] = [
       pageNumber: '07',
       eyebrow: 'Non-Vegetarian',
       title: 'Non-Veg Curries',
-      photo: { src: '/assets/dishes/grilled-paneer.jpg', caption: 'Fresh From the Kitchen Pass' },
+      photo: {
+        src: '/assets/dishes/signatures/4_prawns.png',
+        caption: 'Pepper Prawns Fry · Fresh From the Pass',
+      },
       sections: [
         {
           heading: 'Homestyle & Coastal Curries',
@@ -241,6 +247,10 @@ const BOOK_SPREADS: BookSpread[] = [
       pageNumber: '09',
       eyebrow: 'Non-Vegetarian',
       title: 'Non-Veg Biryanis & Pulaos',
+      photo: {
+        src: '/assets/dishes/signatures/7_mixed_meet_biryani.png',
+        caption: 'Mixed Meat Biryani · Hyderabadi Dum',
+      },
       sections: [
         {
           heading: 'Biryanis',
@@ -304,21 +314,27 @@ const BOOK_SPREADS: BookSpread[] = [
       title: 'Coffee, Chocolates & Tea',
       sections: [
         {
-          heading: 'Coffee & Cloud Coffees',
+          heading: 'Coffee',
           items: [
             { name: 'Filter Coffee', diet: 'veg', highlight: 'South Indian OG' },
-            { name: 'Black Coffee · Cold Coffee', diet: 'veg' },
-            { name: 'Mocha Coffee · Iced Mocha Coffee', diet: 'veg', highlight: 'House Favorite' },
+            { name: 'Black Coffee', diet: 'veg' },
+            { name: 'Mocha Coffee', diet: 'veg', highlight: 'House Favorite' },
+            { name: 'Mocha Cold Coffee', diet: 'veg' },
+            { name: 'Classic Cold Coffee', diet: 'veg' },
             { name: 'Brownie Cold Coffee', diet: 'veg' },
-            { name: 'Ocean Cloud Coffee', diet: 'veg', highlight: 'Signature' },
-            { name: 'Pistachio Cloud Coffee', diet: 'veg', highlight: 'Signature' },
-            { name: 'Classic Cloud Coffee · Strawberry Cloud Coffee', diet: 'veg' },
+            { name: 'Oreo Cold Coffee', diet: 'veg' },
+            { name: 'Biscoff Cold Coffee', diet: 'veg' },
+            { name: 'Ocean Coffee Cloud', diet: 'veg', highlight: 'Signature' },
+            { name: 'Classic Coffee Cloud', diet: 'veg' },
+            { name: 'Nutella Cold Coffee', diet: 'veg' },
+            { name: 'Pistachio Coffee Cloud', diet: 'veg', highlight: 'Signature' },
+            { name: 'Strawberry Coffee Cloud', diet: 'veg' },
           ],
         },
         {
-          heading: 'Hot & Cold Chocolates',
+          heading: 'Hot Chocolates',
           items: [
-            { name: 'Hot Chocolate · Cold Chocolate', diet: 'veg' },
+            { name: 'Hot Chocolate', diet: 'veg' },
             { name: 'Pistachio Hot Chocolate', diet: 'veg', highlight: 'Signature' },
             { name: 'Brownie in Hot Chocolate', diet: 'veg', highlight: 'House Favorite' },
           ],
@@ -340,6 +356,10 @@ const BOOK_SPREADS: BookSpread[] = [
       pageNumber: '12',
       eyebrow: 'Sweet Finishes',
       title: 'Signature Desserts',
+      photo: {
+        src: '/assets/dishes/signatures/10_Putharekula_Ice_Cream.png',
+        caption: 'Putharekula Ice Cream · Local Classic',
+      },
       sections: [
         {
           heading: 'Warm & Chilled Plates',
@@ -403,12 +423,7 @@ const PageSheet: React.FC<{ page: BookPage; side: 'left' | 'right' }> = ({ page,
         </span>
 
         <div className="flex flex-col items-center">
-          <img
-            src="/assets/logo.png"
-            alt="Macha's Coffee & Kitchen original logo"
-            className="h-24 w-24 object-contain opacity-95 mix-blend-multiply sm:h-28 sm:w-28"
-          />
-          <h3 className="font-serif-accent mt-4 text-2xl font-medium text-[#4A2E1B] sm:text-3xl">
+          <h3 className="font-serif-accent text-2xl font-medium text-[#4A2E1B] sm:text-3xl">
             Every sip, unhurried.
           </h3>
           <p className="mt-2.5 max-w-xs text-xs leading-relaxed text-[#2C1B10]/70">
@@ -416,17 +431,17 @@ const PageSheet: React.FC<{ page: BookPage; side: 'left' | 'right' }> = ({ page,
             open-air courtyard beside Star Zudio, Sagar Ring Road.
           </p>
 
-          <div className="mt-5 w-full max-w-[240px] overflow-hidden rounded-[2px] bg-[#C9B393]/40 p-1.5 ring-1 ring-[#4A2E1B]/12">
+          <div className="mt-6 flex w-full max-w-[240px] items-center justify-center overflow-hidden rounded-[4px] bg-[#EFE5D3]/85 px-6 py-5 ring-1 ring-[#4A2E1B]/14">
             <img
-              src="/assets/dishes/courtyard-pergola.jpg"
-              alt="Macha's open-air courtyard at night"
-              className="aspect-[16/9] w-full object-cover"
+              src="/assets/logo.png"
+              alt="Macha's Coffee & Kitchen"
+              className="h-20 w-auto object-contain opacity-95 mix-blend-multiply sm:h-24"
             />
           </div>
         </div>
 
         <div className="flex w-full items-center justify-between border-t border-[#4A2E1B]/15 pt-2.5 font-mono-readout text-[9px] uppercase tracking-[0.18em] text-[#4A2E1B]/55">
-          <span>Open 10 AM – 10:30 PM</span>
+          <span>Open 11 AM – 11 PM</span>
           <span>p. {page.pageNumber}</span>
         </div>
       </div>
@@ -451,15 +466,17 @@ const PageSheet: React.FC<{ page: BookPage; side: 'left' | 'right' }> = ({ page,
           </span>
         </div>
 
-        {/* Optional Editorial Inset Photo on lighter right pages */}
+        {/* Optional Editorial Inset Photo on lighter pages */}
         {page.photo && (
-          <figure className="mt-3 overflow-hidden rounded-[2px] bg-[#EAE0D0] p-1 ring-1 ring-[#4A2E1B]/10">
+          <figure className="mt-2.5 overflow-hidden rounded-[4px] bg-gradient-to-b from-[#EFE5D3] to-[#E3D3B7] p-1.5 ring-1 ring-[#4A2E1B]/12">
             <img
               src={page.photo.src}
               alt={page.photo.caption}
-              className="aspect-[24/9] w-full object-cover"
+              loading="lazy"
+              decoding="async"
+              className="mx-auto h-24 w-full object-contain drop-shadow-[0_10px_14px_rgba(44,27,16,0.2)] sm:h-28"
             />
-            <figcaption className="font-mono-readout px-1 pt-1 text-[9px] uppercase tracking-[0.16em] text-[#4A2E1B]/65">
+            <figcaption className="font-mono-readout px-1 pt-1 text-center text-[9px] uppercase tracking-[0.16em] text-[#4A2E1B]/70">
               {page.photo.caption}
             </figcaption>
           </figure>

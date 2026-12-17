@@ -13,15 +13,13 @@ import {
   CheckCircle2,
   ShieldCheck,
 } from 'lucide-react';
-import { MACHAS_WHATSAPP } from '../data/drinks';
+import { SITE_CONFIG, buildWhatsAppUrl } from '../data/siteConfig';
 import { scrollToTarget } from '../lib/scroll-engine';
 
-const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=Macha%27s+Coffee+and+Kitchen+Saroornagar+Sagar+Ring+Road+Hyderabad';
-const INSTAGRAM_URL = 'https://instagram.com/machascoffeeandkitchen';
-const WHATSAPP_URL = `https://wa.me/${MACHAS_WHATSAPP}?text=${encodeURIComponent(
-  "Hi Macha's Coffee & Kitchen!",
-)}`;
+const MAPS_URL = SITE_CONFIG.mapsUrl;
+const INSTAGRAM_URL = SITE_CONFIG.instagramUrl;
+const WHATSAPP_URL = buildWhatsAppUrl("Hi Macha's Coffee & Kitchen!");
+const TRIVYON_WHATSAPP_URL = SITE_CONFIG.developerWhatsAppUrl;
 
 const FOOTER_NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -31,6 +29,8 @@ const FOOTER_NAV_LINKS = [
   { label: 'Our Story', to: '/about' },
   { label: 'Guest Reviews', to: '/reviews' },
   { label: 'The Courtyard', to: '/courtyard' },
+  { label: 'Booking & Events', to: '/booking' },
+  { label: 'Instagram Reels', to: '/reels' },
   { label: 'Visit & Enquiry', to: '/visit' },
 ];
 
@@ -66,11 +66,11 @@ export const VisitFooter: React.FC = () => {
     return () => ro.disconnect();
   }, []);
 
-  // Compute live Open/Closed badge from current time (10:00 AM – 10:30 PM)
+  // Compute live Open/Closed badge from current time (11:00 AM – 11:00 PM)
   const isOpenNow = useMemo(() => {
     const now = new Date();
     const minutes = now.getHours() * 60 + now.getMinutes();
-    return minutes >= 10 * 60 && minutes <= 22 * 60 + 30;
+    return minutes >= 11 * 60 && minutes <= 23 * 60;
   }, []);
 
   const handleEnquiry = (e: React.FormEvent) => {
@@ -80,11 +80,10 @@ export const VisitFooter: React.FC = () => {
     const cleanMessage = message.trim();
     if (!cleanName || !cleanContact || !cleanMessage) return;
 
-    const text = encodeURIComponent(
-      `Hi Macha's Coffee & Kitchen!\nName: ${cleanName}\nContact: ${cleanContact}\nEnquiry: ${cleanMessage}`,
-    );
     window.open(
-      `https://wa.me/${MACHAS_WHATSAPP}?text=${text}`,
+      buildWhatsAppUrl(
+        `Hi Macha's Coffee & Kitchen!\nName: ${cleanName}\nContact: ${cleanContact}\nEnquiry: ${cleanMessage}`,
+      ),
       '_blank',
       'noopener,noreferrer',
     );
@@ -114,7 +113,7 @@ export const VisitFooter: React.FC = () => {
                     }`}
                   />
                   <span className="font-mono-readout uppercase tracking-[0.14em]">
-                    {isOpenNow ? 'Open Now · Until 10:30 PM' : 'Opens Daily at 10:00 AM'}
+                    {isOpenNow ? 'Open Now · Until 11:00 PM' : 'Opens Daily at 11:00 AM'}
                   </span>
                 </div>
 
@@ -127,8 +126,9 @@ export const VisitFooter: React.FC = () => {
                 </h2>
 
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-[#2C1B10]/78">
-                  Walk in for slow evening coffees, European plates, or quick drive-through pickup
-                  beside Star Zudio on Sagar Ring Road.
+                  Walk in for slow evening coffees, focused daytime workspace hours, family
+                  gatherings, corporate events, or private courtyard parties beside Star Zudio on
+                  Sagar Ring Road.
                 </p>
 
                 {/* Contact Details */}
@@ -149,14 +149,14 @@ export const VisitFooter: React.FC = () => {
                   <div className="flex flex-wrap gap-x-6 gap-y-3 pt-1 text-xs">
                     <span className="inline-flex items-center gap-2 font-medium text-[#2C1B10]/85">
                       <Clock className="h-4 w-4 text-[#8F5A34]" />
-                      Mon – Sun · 10:00 AM – 10:30 PM
+                      Mon – Sun · 11:00 AM – 11:00 PM
                     </span>
                     <a
-                      href="tel:+919676498396"
+                      href="tel:+918897705522"
                       className="inline-flex items-center gap-2 font-medium text-[#2C1B10]/85 transition hover:text-[#4A2E1B]"
                     >
                       <Phone className="h-4 w-4 text-[#8F5A34]" />
-                      +91 96764 98396
+                      +91 88977 05522
                     </a>
                     <a
                       href={INSTAGRAM_URL}
@@ -165,7 +165,7 @@ export const VisitFooter: React.FC = () => {
                       className="inline-flex items-center gap-2 font-medium text-[#2C1B10]/85 transition hover:text-[#4A2E1B]"
                     >
                       <Camera className="h-4 w-4 text-[#8F5A34]" />
-                      @machascoffeeandkitchen
+                      @machasrestaurant
                     </a>
                   </div>
                 </div>
@@ -182,7 +182,7 @@ export const VisitFooter: React.FC = () => {
                   GET DIRECTIONS
                 </a>
                 <a
-                  href="tel:+919676498396"
+                  href="tel:+918897705522"
                   className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#4A2E1B]/30 bg-[#FAF3E6]/75 px-6 py-3 text-xs font-bold tracking-[0.12em] text-[#4A2E1B] transition hover:border-[#4A2E1B] hover:bg-[#FAF3E6] active:scale-95"
                 >
                   <Phone className="h-4 w-4" />
@@ -268,7 +268,7 @@ export const VisitFooter: React.FC = () => {
                       setMessage(e.target.value);
                       if (submitted) setSubmitted(false);
                     }}
-                    placeholder="Ask about events, catering, menu items, or anything else..."
+                    placeholder="Ask about party bookings, family gatherings, corporate events, workspace seating, or menu items..."
                     className="mt-1.5 w-full resize-none rounded-xl border border-[#4A2E1B]/18 bg-white px-4 py-3 text-sm text-[#2C1B10] outline-none transition placeholder:text-[#4A2E1B]/35 focus:border-[#4A2E1B] focus:ring-2 focus:ring-[#4A2E1B]/15"
                   />
                 </div>
@@ -390,7 +390,7 @@ export const VisitFooter: React.FC = () => {
               </a>
 
               <a
-                href="tel:+919676498396"
+                href="tel:+918897705522"
                 aria-label="Call Macha's Coffee & Kitchen"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#FAF3E6]/10 text-[#FAF3E6] ring-1 ring-[#DEC69E]/20 transition hover:bg-[#DEC69E] hover:text-[#2C1B10]"
               >
@@ -437,9 +437,14 @@ export const VisitFooter: React.FC = () => {
                 </div>
               </div>
 
-              <div className="space-y-1 pl-1 text-[11px] text-[#FAF3E6]/65">
-                <p>Dine-In · Drive-Through · Courtyard Events</p>
-                <p>Daily 10:00 AM – 10:30 PM</p>
+              <div className="space-y-1.5 pl-1 text-[11px] text-[#FAF3E6]/75">
+                <p className="font-mono-readout text-[9.5px] uppercase tracking-[0.14em] text-[#DEC69E]/85">
+                  Hosted At Macha&apos;s
+                </p>
+                <p className="leading-relaxed text-[#FAF3E6]/75">
+                  Party Venue · Family Gatherings · Corporate Events · Café Workspace
+                </p>
+                <p className="text-[#FAF3E6]/60">Daily 11:00 AM – 11:00 PM</p>
               </div>
             </div>
           </div>
@@ -447,12 +452,25 @@ export const VisitFooter: React.FC = () => {
 
         {/* -------- BOTTOM LEGAL & COPYRIGHT BAR -------- */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#DEC69E]/14 pt-6 text-xs text-[#FAF3E6]/65 sm:flex-row">
-          <div className="flex flex-col items-center gap-1 text-center sm:items-start sm:text-left">
+          <div className="flex flex-col items-center gap-1.5 text-center sm:items-start sm:text-left">
             <span>
-              © {new Date().getFullYear()} Macha&apos;s Coffee &amp; Kitchen · All rights reserved.
+              © {new Date().getFullYear()} Macha&apos;s Coffee &amp; Kitchen. All rights reserved.
             </span>
             <span className="font-mono-readout text-[10px] uppercase tracking-[0.12em] text-[#DEC69E]/60">
               Trademark &amp; Brand Assets Owned by Macha&apos;s · Hyderabad
+            </span>
+            <span className="mt-0.5 inline-flex flex-wrap items-center justify-center gap-1.5 text-[11px] text-[#FAF3E6]/75 sm:justify-start">
+              <span>Website built by</span>
+              <a
+                href={TRIVYON_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contact Trivyon Innovatives on WhatsApp"
+                className="inline-flex items-center gap-1 font-semibold text-[#DEC69E] underline decoration-[#DEC69E]/40 underline-offset-4 transition hover:text-[#FAF3E6] hover:decoration-[#FAF3E6]"
+              >
+                Trivyon Innovatives
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
             </span>
           </div>
 

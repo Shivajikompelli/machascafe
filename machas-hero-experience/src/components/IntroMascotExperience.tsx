@@ -9,11 +9,26 @@ export interface IntroMascotExperienceProps {
 
 const VIDEO_PLAYBACK_RATE = 0.72;
 const INTRO_DURATION_SECONDS = 5.2 / VIDEO_PLAYBACK_RATE;
+const INTRO_SESSION_KEY = 'machas_intro_seen';
+
+function shouldSkipIntro(): boolean {
+  if (typeof window === 'undefined') return true;
+  if (window.location.pathname !== '/') return true;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+  try {
+    if (window.sessionStorage.getItem(INTRO_SESSION_KEY) === '1') return true;
+  } catch {
+    // Ignore storage restrictions
+  }
+  return false;
+}
 
 export const IntroMascotExperience: React.FC<IntroMascotExperienceProps> = ({
   onPhaseChange,
 }) => {
-  const [phase, setPhase] = useState<IntroPhase>('video');
+  const [phase, setPhase] = useState<IntroPhase>(() =>
+    shouldSkipIntro() ? 'docked' : 'video',
+  );
   const [showExactLogo, setShowExactLogo] = useState(false);
   const [startX, setStartX] = useState(() => {
     if (typeof window === 'undefined') return -420;
@@ -43,10 +58,23 @@ export const IntroMascotExperience: React.FC<IntroMascotExperienceProps> = ({
     [onPhaseChange],
   );
 
+  // Sync initial skipped state with parent immediately
+  useEffect(() => {
+    if (phase === 'docked') {
+      advancedRef.current = true;
+      onPhaseChange?.('docked');
+    }
+  }, [phase, onPhaseChange]);
+
   // Finish intro splash cleanly directly into the landing page (no corner cup dock)
   const finishIntro = useCallback(() => {
     if (advancedRef.current) return;
     advancedRef.current = true;
+    try {
+      window.sessionStorage.setItem(INTRO_SESSION_KEY, '1');
+    } catch {
+      // Ignore storage restrictions
+    }
     updatePhase('docked');
   }, [updatePhase]);
 
@@ -127,6 +155,7 @@ export const IntroMascotExperience: React.FC<IntroMascotExperienceProps> = ({
           >
             <video
               ref={videoRef}
+              poster="/assets/cup_walking_poster.jpg"
               autoPlay
               muted
               playsInline

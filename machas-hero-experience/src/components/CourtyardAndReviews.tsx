@@ -32,7 +32,7 @@ const GOOGLE_REVIEWS_URL =
 const VENUE_HIGHLIGHTS = [
   { icon: Trees, label: 'Open-Air Courtyard', detail: 'Bamboo pergolas & palm seating' },
   { icon: Car, label: 'Drive-Through & Parking', detail: 'Effortless curbside pickup' },
-  { icon: Sun, label: '10 AM – 10:30 PM', detail: 'Sunlit mornings to starlit nights' },
+  { icon: Sun, label: '11 AM – 11 PM', detail: 'Sunlit mornings to starlit nights' },
 ];
 
 const MobileCourtyardDeck: React.FC<{ spots: CourtyardSpot[] }> = ({ spots }) => {
