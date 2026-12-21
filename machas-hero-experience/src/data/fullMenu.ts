@@ -170,8 +170,8 @@ export const FULL_MENU: MenuCategoryGroup[] = [
     roman: 'IV',
     tagline: 'Rich homestyle gravies, Hyderabadi & Chettinad classics, and warm griddled breads.',
     featuredPhotos: [
-      { src: '/assets/dishes/courtyard-real.jpg', caption: 'Courtyard Dining' },
-      { src: '/assets/dishes/courtyard-lounge.jpg', caption: 'Warm Evenings' },
+      { src: '/assets/cafe/16-family.jpg', caption: 'Courtyard Dining' },
+      { src: '/assets/cafe/4-corporate.jpg', caption: 'Warm Evenings' },
     ],
     groups: [
       {
