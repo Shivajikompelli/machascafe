@@ -45,10 +45,10 @@ const SIGNATURE_SETS: SignatureCombo[] = [
     },
     bottomDish: {
       num: '02.',
-      name: 'French Ballotine',
-      desc: 'Poached & golden-seared over herb cream velouté',
-      image: '/assets/dishes/signatures/2_ballotine.png',
-      fit: 'contain',
+      name: 'Banglo Chicken Pockets',
+      desc: 'Flaky golden pastry stuffed with spiced shredded chicken & dip',
+      image: '/assets/dishes/signatures/2_banglo_chicken_pockets.jpg',
+      fit: 'cover',
     },
     leftDrink: {
       num: '01.',

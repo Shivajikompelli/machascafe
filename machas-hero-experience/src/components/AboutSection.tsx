@@ -90,8 +90,8 @@ export const AboutSection: React.FC = () => {
             </p>
 
             <p className="mt-4 text-sm leading-[1.72] text-[#2C1B10]/80 sm:text-[14.5px]">
-              So our kitchen refuses to choose between craft and comfort. Hand-sealed European
-              ravioli and French ballotine leave the same pass as smoky grilled paneer, broccoli
+              So our kitchen refuses to choose between craft and comfort. Creamy Alfredo pasta and
+              crispy Banglo chicken pockets leave the same pass as smoky grilled paneer, broccoli
               cheese pepper, and our original Indo-Chinese chilli chicken rice bowl — built for
               quiet daytime workspace hours, warm family dinners, corporate mixers, and courtyard
               celebrations alike.

@@ -132,4 +132,22 @@ export const DRINKS: DrinkItem[] = [
     accentText: '#8E4A16',
     botanical: 'spices',
   },
+  {
+    id: 'mocha-cold-coffee',
+    name: 'Mocha Cold Coffee',
+    shortLabel: 'Iced Mocha',
+    backdropWord: 'ICED MOCHA',
+    price: 149,
+    tag: 'Coffee Bar Favorite',
+    description:
+      'VELVETY DARK COCOA SWIRLED INTO CHILLED ESPRESSO AND CREAMY MILK OVER CRYSTAL ICE. RICH, SMOOTH, AND BUILT FOR WARM HYDERABAD EVENINGS.',
+    image: '/assets/dishes/coffee/Iced_mocha_coffee.png',
+    imageScale: 1.2,
+    imageOffsetY: -105,
+    bgCenter: '#6E4E2E',
+    bgEdge: '#3B2415',
+    haloGlow: 'rgba(218, 162, 98, 0.4)',
+    accentText: '#6B3A1B',
+    botanical: 'beans',
+  },
 ];

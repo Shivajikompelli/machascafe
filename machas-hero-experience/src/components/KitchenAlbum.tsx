@@ -15,15 +15,15 @@ interface AlbumPhoto {
 }
 
 const PHOTOS: Record<string, AlbumPhoto> = {
-  ballotine: {
-    id: 'ballotine',
-    title: 'Classic French Ballotine',
-    course: "Chef's Craft",
-    price: 349,
-    image: '/assets/dishes/ballotine.jpg',
-    alt: 'Classic French ballotine seared golden over herb cream velouté',
+  bangloPockets: {
+    id: 'banglo-chicken-pockets',
+    title: 'Banglo Chicken Pockets',
+    course: 'Signature Starter',
+    price: 269,
+    image: '/assets/dishes/banglo-chicken-pockets.jpg',
+    alt: 'Crispy golden flaky Banglo Chicken Pockets served with creamy spiced dip',
     story:
-      'Deboned, rolled tight with aromatics, gently poached, and golden-seared over velvety herb cream velouté.',
+      'Flaky golden pastry pockets stuffed with spiced shredded chicken and curry leaves, served warm with our creamy house chili dip.',
   },
   ravioli: {
     id: 'ravioli',
@@ -258,23 +258,23 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
               ref={trackRef}
               className="flex h-full items-stretch gap-3 px-4 py-3 will-change-transform md:gap-4 md:py-4"
             >
-              {/* COL 1: Full-height feature print (Classic French Ballotine) */}
+              {/* COL 1: Full-height feature print (Banglo Chicken Pockets) */}
               <div className={colClass}>
                 <button
                   type="button"
-                  onClick={() => setSelectedPhoto(PHOTOS.ballotine)}
+                  onClick={() => setSelectedPhoto(PHOTOS.bangloPockets)}
                   className="album-print flex h-full w-full cursor-pointer flex-col text-left transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   <span className="album-pin" aria-hidden="true" />
                   <div className="relative min-h-0 flex-1 overflow-hidden bg-[#DDD5C7]">
                     <img
                       ref={registerImg(0)}
-                      src={PHOTOS.ballotine.image}
-                      alt={PHOTOS.ballotine.alt}
+                      src={PHOTOS.bangloPockets.image}
+                      alt={PHOTOS.bangloPockets.alt}
                       className="h-full w-full object-cover will-change-transform"
                     />
                     <span className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full bg-[#1A1714]/75 px-3 py-1 text-[11px] font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
-                      {PHOTOS.ballotine.title}
+                      {PHOTOS.bangloPockets.title}
                     </span>
                   </div>
                 </button>

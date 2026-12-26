@@ -82,7 +82,7 @@ const BOOK_SPREADS: BookSpread[] = [
             { name: 'Pepper Prawns Fry', diet: 'non-veg' },
             { name: 'Thai Basil Chilli Chicken', diet: 'non-veg' },
             { name: 'Butter Garlic Chicken', diet: 'non-veg' },
-            { name: 'Bangalore Chicken Pockets', diet: 'non-veg' },
+            { name: 'Banglo Chicken Pockets', diet: 'non-veg', highlight: 'Signature' },
           ],
         },
       ],
