@@ -171,14 +171,13 @@ const BOOK_SPREADS: BookSpread[] = [
           ],
         },
         {
-          heading: 'Breads & Add-Ons',
+          heading: 'Breads',
           items: [
             { name: 'Pulka (2 Pieces)', diet: 'veg' },
             { name: 'Chapathi (2 Pieces)', diet: 'veg' },
             { name: 'Butter Garlic Chapathi (2 Pieces)', diet: 'veg' },
             { name: 'Stuffed Aloo Chapathi (2 Pieces)', diet: 'veg' },
             { name: 'Kothimeera Chapathi (2 Pieces)', diet: 'veg' },
-            { name: 'Onion Salad · Raita · Honey', diet: 'veg' },
           ],
         },
       ],
@@ -213,16 +212,16 @@ const BOOK_SPREADS: BookSpread[] = [
     left: {
       pageNumber: '08',
       eyebrow: 'Vegetarian',
-      title: 'Veg Biryanis, Pulaos & Rice',
+      title: 'Veg Biryanis & Pulaos',
       sections: [
         {
           heading: 'Biryanis',
           items: [
-            { name: 'Paneer Biryani', diet: 'veg' },
-            { name: 'Kaju Biryani', diet: 'veg' },
-            { name: 'Mixed Veg Biryani', diet: 'veg' },
-            { name: 'Kaju Paneer Biryani', diet: 'veg' },
+            { name: 'Veg Dum Biryani', diet: 'veg' },
             { name: 'Paneer Fry Piece Biryani', diet: 'veg' },
+            { name: 'Kaju Biryani', diet: 'veg' },
+            { name: 'Kaju Paneer Biryani', diet: 'veg' },
+            { name: 'Paneer Biryani', diet: 'veg' },
           ],
         },
         {
@@ -234,23 +233,12 @@ const BOOK_SPREADS: BookSpread[] = [
             { name: 'Kaju Paneer Pulao', diet: 'veg' },
           ],
         },
-        {
-          heading: 'Comfort Rice',
-          items: [
-            { name: 'Biryani Rice · Bagara Rice', diet: 'veg' },
-            { name: 'Ghee Rasam Rice · Curd Rice', diet: 'veg', highlight: 'Comfort' },
-          ],
-        },
       ],
     },
     right: {
       pageNumber: '09',
       eyebrow: 'Non-Vegetarian',
       title: 'Non-Veg Biryanis & Pulaos',
-      photo: {
-        src: '/assets/dishes/signatures/7_mixed_meet_biryani.png',
-        caption: 'Mixed Meat Biryani · Hyderabadi Dum',
-      },
       sections: [
         {
           heading: 'Biryanis',
@@ -281,10 +269,10 @@ const BOOK_SPREADS: BookSpread[] = [
     left: {
       pageNumber: '10',
       eyebrow: 'From the Bar',
-      title: 'Mocktails & Coolers',
+      title: 'Mocktails',
       sections: [
         {
-          heading: 'Mocktails',
+          heading: 'Signature Mocktails',
           items: [
             { name: 'Watermelon Lychee Fizz', diet: 'veg', highlight: 'Signature' },
             { name: 'Virgin Blueberry', diet: 'veg' },
@@ -295,15 +283,8 @@ const BOOK_SPREADS: BookSpread[] = [
             { name: 'Virgin Mojito', diet: 'veg' },
             { name: 'Lychee Rose Bliss', diet: 'veg' },
             { name: 'Sunrise Delight', diet: 'veg' },
-            { name: 'Orange Iced Tea · Fresh Lemonade', diet: 'veg' },
-          ],
-        },
-        {
-          heading: 'Lassis & Refreshers',
-          items: [
-            { name: 'Buttermilk · Lassi · Special Lassi', diet: 'veg' },
-            { name: 'Mango Lassi', diet: 'veg' },
-            { name: 'Thums Up · Coke · Diet Coke · Water', diet: 'veg' },
+            { name: 'Fresh Lemonade', diet: 'veg' },
+            { name: 'Cranberry Orange Punch', diet: 'veg' },
           ],
         },
       ],
@@ -311,7 +292,7 @@ const BOOK_SPREADS: BookSpread[] = [
     right: {
       pageNumber: '11',
       eyebrow: 'Slow Pours',
-      title: 'Coffee, Chocolates & Tea',
+      title: 'Coffee & Clouds',
       sections: [
         {
           heading: 'Coffee',
@@ -322,13 +303,34 @@ const BOOK_SPREADS: BookSpread[] = [
             { name: 'Mocha Cold Coffee', diet: 'veg' },
             { name: 'Classic Cold Coffee', diet: 'veg' },
             { name: 'Brownie Cold Coffee', diet: 'veg' },
-            { name: 'Oreo Cold Coffee', diet: 'veg' },
-            { name: 'Biscoff Cold Coffee', diet: 'veg' },
-            { name: 'Ocean Coffee Cloud', diet: 'veg', highlight: 'Signature' },
             { name: 'Classic Coffee Cloud', diet: 'veg' },
-            { name: 'Nutella Cold Coffee', diet: 'veg' },
             { name: 'Pistachio Coffee Cloud', diet: 'veg', highlight: 'Signature' },
             { name: 'Strawberry Coffee Cloud', diet: 'veg' },
+            { name: 'Cranberry Coffee Cloud', diet: 'veg' },
+            { name: 'Orange Coffee Cloud', diet: 'veg' },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'tea-beverages',
+    tabLabel: 'Tea & Beverages',
+    left: {
+      pageNumber: '12',
+      eyebrow: 'Brewed & Warm',
+      title: 'Tea & Hot Chocolates',
+      sections: [
+        {
+          heading: 'Tea & Ice Teas',
+          items: [
+            { name: 'Ginger Tulsi Green Tea', diet: 'veg' },
+            { name: 'Lemon Green Tea', diet: 'veg' },
+            { name: 'Skin Glow Herbal Rose Tea', diet: 'veg' },
+            { name: 'Magic Blue Tea', diet: 'veg', highlight: 'Signature' },
+            { name: 'Lemon Ice Tea', diet: 'veg' },
+            { name: 'Cranberry Ice Tea', diet: 'veg' },
+            { name: 'Honey (Extra)', diet: 'veg' },
           ],
         },
         {
@@ -339,11 +341,29 @@ const BOOK_SPREADS: BookSpread[] = [
             { name: 'Brownie in Hot Chocolate', diet: 'veg', highlight: 'House Favorite' },
           ],
         },
+      ],
+    },
+    right: {
+      pageNumber: '13',
+      eyebrow: 'Cool & Classic',
+      title: 'Lassis & Refreshers',
+      sections: [
         {
-          heading: 'Herbal & Green Teas',
+          heading: 'Lassis & Buttermilk',
           items: [
-            { name: 'Ginger Tulsi Green Tea · Lemon Green Tea', diet: 'veg' },
-            { name: 'Skin Glow Herbal Rose Tea · Magic Blue Tea', diet: 'veg' },
+            { name: 'Buttermilk', diet: 'veg' },
+            { name: 'Mango Lassi', diet: 'veg', highlight: 'Favorite' },
+            { name: 'Lassi', diet: 'veg' },
+            { name: 'Spl. Lassi', diet: 'veg' },
+          ],
+        },
+        {
+          heading: 'Coolers & Water',
+          items: [
+            { name: 'Water Bottle', diet: 'veg' },
+            { name: 'Thumsup', diet: 'veg' },
+            { name: 'Coke', diet: 'veg' },
+            { name: 'Diet Coke Can', diet: 'veg' },
           ],
         },
       ],
@@ -353,7 +373,7 @@ const BOOK_SPREADS: BookSpread[] = [
     id: 'desserts-closing',
     tabLabel: 'Desserts',
     left: {
-      pageNumber: '12',
+      pageNumber: '14',
       eyebrow: 'Sweet Finishes',
       title: 'Signature Desserts',
       photo: {
@@ -379,7 +399,7 @@ const BOOK_SPREADS: BookSpread[] = [
       ],
     },
     right: {
-      pageNumber: '13',
+      pageNumber: '15',
       eyebrow: 'Thank You',
       title: "Macha's Coffee & Kitchen",
       sections: [],

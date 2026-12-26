@@ -160,8 +160,8 @@ const SIGNATURE_SETS: SignatureCombo[] = [
     },
     leftDrink: {
       num: '07.',
-      name: 'Orange Iced Tea',
-      desc: 'Brewed iced tea infused with bright Valencia orange',
+      name: 'Cranberry Orange Punch',
+      desc: 'Tangy cranberry & bright Valencia orange chilled punch',
       image: '/assets/dishes/mocktails/Orange_Ice_Tea.png',
     },
     rightDrink: {

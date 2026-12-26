@@ -29,7 +29,7 @@ export const DRINKS: DrinkItem[] = [
     name: 'Brass Davara Filter Kaapi',
     shortLabel: 'Brass Kaapi',
     backdropWord: 'KAAPI',
-    price: 159,
+    price: 89,
     tag: 'South Indian OG',
     description:
       'CLASSIC SOUTH INDIAN HIGH-POUR FILTER KAAPI SERVED FROTHY IN HAMMERED BRASS DAVARA. WARM, AROMATIC COMFORT IN EVERY SINGLE SIP.',
@@ -47,7 +47,7 @@ export const DRINKS: DrinkItem[] = [
     name: 'Lychee Rose Bliss',
     shortLabel: 'Lychee Rose',
     backdropWord: 'ROSE BLISS',
-    price: 169,
+    price: 209,
     tag: 'Signature Mocktail',
     description:
       'FLORAL ROSE NECTAR AND CHILLED LYCHEE POURED OVER CRUSHED ICE WITH FRESH GARDEN MINT. CRISP, FRAGRANT, AND CRAFTED FOR OPEN-AIR HYDERABAD EVENINGS.',
@@ -65,7 +65,7 @@ export const DRINKS: DrinkItem[] = [
     name: 'Coffee Meets Ice Cream',
     shortLabel: 'Coffee & Ice Cream',
     backdropWord: 'ICE CREAM',
-    price: 189,
+    price: 169,
     tag: 'Indulgent Favorite',
     description:
       'CHILLED ROASTED COFFEE SWIRLED WITH RICH DARK CHOCOLATE, CREAMY ICE CREAM, AND A WHIPPED CROWN. DECADENT, VELVETY, AND MADE FOR SLOW EVENINGS.',
@@ -101,7 +101,7 @@ export const DRINKS: DrinkItem[] = [
     name: 'Brownie with Ice Cream',
     shortLabel: 'Fudge Brownie',
     backdropWord: 'BROWNIE',
-    price: 189,
+    price: 229,
     tag: 'Sweet Favorite',
     description:
       'WARM FUDGY DARK CHOCOLATE BROWNIE CROWNED WITH CREAMY VANILLA ICE CREAM AND GLOSSY HOT FUDGE DRIZZLE. PURE COURTYARD INDULGENCE.',
