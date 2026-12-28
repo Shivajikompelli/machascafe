@@ -14,80 +14,66 @@ export interface RouteSeoConfig {
 }
 
 const DEFAULT_SEO: RouteSeoConfig = {
-  title:
-    "Macha's Coffee & Kitchen — Best Café & Restaurant near LB Nagar, Sagar Ring Road, Hyderabad",
+  title: "Macha's Coffee & Kitchen — Café near LB Nagar & Sagar Ring Road",
   description:
-    "Macha's Coffee & Kitchen — Top-rated open-air café & family restaurant near LB Nagar and Sagar Ring Road (beside Star Zudio, Saroornagar, Hyderabad). Enjoy filter coffee, mocktails, biryanis, European plates, party venue, corporate events & workspace daily 11 AM – 11 PM.",
-  ogTitle:
-    "Macha's Coffee & Kitchen — Best Café & Restaurant near LB Nagar & Sagar Ring Road",
-  ogDescription:
-    'Open-air courtyard café & family restaurant beside Star Zudio, Sagar Ring Road near LB Nagar, Hyderabad. Signature coffees, biryanis, European plates, party venue & workspace. Open daily 11 AM – 11 PM.',
+    'Open-air café & family restaurant beside Star Zudio, Sagar Ring Road near LB Nagar, Hyderabad. Filter coffee, biryani, mocktails & party venue. 11AM–11PM.',
   canonicalPath: '/',
 };
 
 export const ROUTE_SEO: Record<string, RouteSeoConfig> = {
   '/': DEFAULT_SEO,
   '/menu': {
-    title:
-      "Macha's Coffee & Kitchen Menu — Biryani, Coffee, Mocktails & Desserts near Sagar Ring Road",
+    title: "Menu — Macha's Coffee & Kitchen | Biryani & Coffee, LB Nagar",
     description:
-      "Explore the full menu at Macha's Coffee & Kitchen near LB Nagar & Sagar Ring Road, Hyderabad — brass davara filter coffee, cold brews, mocktails, Hyderabadi biryanis, European pastas, Indo-Chinese starters & sizzling brownies.",
+      "Explore Macha's Coffee & Kitchen menu near LB Nagar & Sagar Ring Road: filter coffee, cold brews, mocktails, biryanis, pastas, starters & brownies.",
     canonicalPath: '/menu',
   },
   '/booking': {
-    title:
-      "Party Venue, Family Gatherings, Corporate Events & Workspace near LB Nagar | Macha's Coffee & Kitchen",
+    title: "Party Venue, Events & Workspace near LB Nagar | Macha's Café",
     description:
-      "Book Macha's Coffee & Kitchen beside Star Zudio, Sagar Ring Road near LB Nagar for birthday parties, family gatherings, corporate team lunches, and laptop-friendly café workspace in Hyderabad. Instant WhatsApp enquiry.",
+      "Book Macha's Coffee & Kitchen on Sagar Ring Road near LB Nagar for birthday parties, family gatherings, corporate events & café workspace in Hyderabad.",
     canonicalPath: '/booking',
   },
   '/signatures': {
-    title:
-      "Signature Dishes & Mocktails near LB Nagar | Macha's Coffee & Kitchen, Sagar Ring Road",
+    title: "Signature Dishes & Mocktails | Macha's Coffee & Kitchen",
     description:
-      "Discover Macha's Coffee & Kitchen signature dishes and craft mocktails near LB Nagar & Sagar Ring Road — Alfredo Pasta, Banglo Chicken Pockets, Macha's Special Chicken Biryani, Lychee Rose Bliss & Putharekula Ice Cream.",
+      "Try Macha's signature dishes near LB Nagar & Sagar Ring Road: Alfredo Pasta, Banglo Chicken Pockets, Special Biryani, Lychee Rose & Putharekula Ice Cream.",
     canonicalPath: '/signatures',
   },
   '/courtyard': {
-    title:
-      "Open-Air Bamboo Courtyard Café near Sagar Ring Road & LB Nagar | Macha's Coffee & Kitchen",
+    title: "Open-Air Courtyard Café near Sagar Ring Road | Macha's",
     description:
-      "Step inside the open-air bamboo courtyard at Macha's Coffee & Kitchen beside Star Zudio, Sagar Ring Road, Saroornagar. Outdoor seating, warm evening lights, specialty coffee, and relaxed family dining in East Hyderabad.",
+      "Relax in the open-air bamboo courtyard at Macha's Coffee & Kitchen beside Star Zudio, Sagar Ring Road, Saroornagar. Outdoor café dining in East Hyderabad.",
     canonicalPath: '/courtyard',
   },
   '/reviews': {
-    title:
-      "Guest Reviews (4.7★) — Macha's Coffee & Kitchen, Saroornagar & LB Nagar, Hyderabad",
+    title: "Guest Reviews (4.7★) | Macha's Coffee & Kitchen, LB Nagar",
     description:
-      "Read 4.7-star guest reviews for Macha's Coffee & Kitchen near LB Nagar and Sagar Ring Road, Hyderabad. Loved for filter coffee, biryani, open-air courtyard ambience, family dinners, and friendly service.",
+      "Read 4.7-star guest reviews for Macha's Coffee & Kitchen near LB Nagar & Sagar Ring Road, Hyderabad — loved for coffee, biryani & open-air courtyard.",
     canonicalPath: '/reviews',
   },
   '/reels': {
-    title:
-      "Instagram Reels (@machasrestaurant) — Macha's Coffee & Kitchen, Hyderabad",
+    title: "Instagram Reels (@machasrestaurant) | Macha's Coffee & Kitchen",
     description:
-      "Watch fresh pours, sizzling plates, and courtyard evenings from @machasrestaurant — Macha's Coffee & Kitchen beside Star Zudio, Sagar Ring Road, near LB Nagar, Hyderabad.",
+      "Watch fresh pours, sizzling plates & courtyard evenings from @machasrestaurant — Macha's Coffee & Kitchen beside Star Zudio, Sagar Ring Road, Hyderabad.",
     canonicalPath: '/reels',
   },
   '/about': {
-    title:
-      "Our Story — Macha's Coffee & Kitchen, Saroornagar & LB Nagar, Hyderabad",
+    title: "Our Story | Macha's Coffee & Kitchen, Saroornagar, Hyderabad",
     description:
-      "Meet the story behind Macha's Coffee & Kitchen on Sagar Ring Road near LB Nagar, Hyderabad — an open-air courtyard café & family kitchen built for slow filter coffee, hearty biryanis, parties, and workdays.",
+      "Meet the story behind Macha's Coffee & Kitchen on Sagar Ring Road near LB Nagar — an open-air courtyard café & family kitchen built for slow evenings.",
     canonicalPath: '/about',
   },
   '/album': {
-    title:
-      "Kitchen Album & Food Gallery — Macha's Coffee & Kitchen, Sagar Ring Road, Hyderabad",
+    title: "Kitchen Album & Gallery | Macha's Coffee & Kitchen, LB Nagar",
     description:
-      "Browse the Kitchen Album at Macha's Coffee & Kitchen near LB Nagar & Sagar Ring Road — specialty coffees, Banglo Chicken Pockets, Putharekula Ice Cream, biryanis, and courtyard snapshots.",
+      "Browse the Kitchen Album at Macha's Coffee & Kitchen near LB Nagar & Sagar Ring Road — specialty coffees, Banglo Chicken Pockets, biryanis & courtyard.",
     canonicalPath: '/album',
   },
   '/visit': {
-    title:
-      "Visit & Contact — Macha's Coffee & Kitchen, Beside Star Zudio, Sagar Ring Road, LB Nagar",
+    title: "Visit & Contact | Macha's Coffee & Kitchen, Sagar Ring Road",
     description:
-      "Find directions, opening hours (11 AM – 11 PM daily), phone (+91 88977 05522), and WhatsApp enquiry for Macha's Coffee & Kitchen, Flat No. 4-91/1, Altaf Nagar, Beside Star Zudio, Sagar Ring Road, Saroornagar, Hyderabad 500079.",
+      "Directions, timings (11 AM – 11 PM), phone (+91 88977 05522) & WhatsApp for Macha's Coffee & Kitchen, beside Star Zudio, Sagar Ring Road, Hyderabad.",
     canonicalPath: '/visit',
   },
   '/pay': {

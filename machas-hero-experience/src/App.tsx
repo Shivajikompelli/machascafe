@@ -323,6 +323,10 @@ export default function App() {
     >
       {/* ===================== LIGHT COFFEE-BEIGE & GOLDISH HERO STAGE ===================== */}
       <section className="relative flex flex-1 flex-col justify-between overflow-hidden">
+        <h1 className="sr-only">
+          Macha&apos;s Coffee &amp; Kitchen — Open-Air Café &amp; Restaurant near LB Nagar &amp;
+          Sagar Ring Road, Hyderabad
+        </h1>
         {/* Sunlit light coffee-beige & warm antique gold radial backdrop */}
         <div
           className="pointer-events-none absolute inset-0"
