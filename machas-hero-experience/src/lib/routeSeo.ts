@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 
 const SITE_ORIGIN = 'https://www.machascoffeeandkitchen.in';
 const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1';
+const SHARE_IMAGE_URL = `${SITE_ORIGIN}/assets/open_sitting-og.jpg`;
 
 export interface RouteSeoConfig {
   title: string;
@@ -135,8 +136,10 @@ export function useRouteSeo(pathname: string) {
     upsertMeta('property', 'og:title', ogTitle);
     upsertMeta('property', 'og:description', ogDescription);
     upsertMeta('property', 'og:url', canonicalUrl);
+    upsertMeta('property', 'og:image', SHARE_IMAGE_URL);
 
     upsertMeta('name', 'twitter:title', ogTitle);
     upsertMeta('name', 'twitter:description', ogDescription);
+    upsertMeta('name', 'twitter:image', SHARE_IMAGE_URL);
   }, [pathname]);
 }
