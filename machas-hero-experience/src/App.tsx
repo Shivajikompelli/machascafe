@@ -22,6 +22,7 @@ import { FloatingContactDock } from './components/FloatingContactDock';
 import { IntroMascotExperience } from './components/IntroMascotExperience';
 import { APP_ROUTES, PageHeader } from './components/PageHeader';
 import { startScroll, resetScrollTop, pauseScroll, resumeScroll } from './lib/scroll-engine';
+import { useRouteSeo } from './lib/routeSeo';
 
 const OrderModal = lazy(() =>
   import('./components/OrderModal').then((m) => ({ default: m.OrderModal })),
@@ -72,6 +73,7 @@ function wrapIndex(step: number, length: number) {
 export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
+  useRouteSeo(location.pathname);
   const isHome = location.pathname === '/';
   const isPayPage = location.pathname === '/pay';
 
