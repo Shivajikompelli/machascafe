@@ -14,9 +14,9 @@ export interface RouteSeoConfig {
 }
 
 const DEFAULT_SEO: RouteSeoConfig = {
-  title: "Macha's Coffee & Kitchen — Café near LB Nagar & Sagar Ring Road",
+  title: "Macha's Coffee & Kitchen | Café near LB Nagar, Hyderabad",
   description:
-    'Open-air café & family restaurant beside Star Zudio, Sagar Ring Road near LB Nagar, Hyderabad. Filter coffee, biryani, mocktails & party venue. 11AM–11PM.',
+    'Open-air café & family restaurant beside Star Zudio, Sagar Ring Road near LB Nagar, Hyderabad. Filter coffee, biryani, mocktails & party venue.',
   canonicalPath: '/',
 };
 
