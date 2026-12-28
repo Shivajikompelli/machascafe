@@ -57,6 +57,11 @@ const SpacesAndEventsSection = lazy(() =>
 const VisitFooter = lazy(() =>
   import('./components/VisitFooter').then((m) => ({ default: m.VisitFooter })),
 );
+const ReviewAndPayPage = lazy(() =>
+  import('./features/review-pay/ReviewAndPayPage').then((m) => ({
+    default: m.ReviewAndPayPage,
+  })),
+);
 
 const SLOTS = [-2, -1, 0, 1, 2] as const;
 
@@ -68,6 +73,7 @@ export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const isHome = location.pathname === '/';
+  const isPayPage = location.pathname === '/pay';
 
   const [step, setStep] = useState(0);
   const [isMobile, setIsMobile] = useState(() =>
@@ -640,17 +646,19 @@ export default function App() {
   return (
     <>
       {/* Opening Walking-Cup Intro -> Bottom-Left Interactive 5% Discount Cup */}
-      <IntroMascotExperience
-        onPhaseChange={(phase) => setIntroDone(phase === 'docked')}
-      />
+      {!isPayPage && (
+        <IntroMascotExperience
+          onPhaseChange={(phase) => setIntroDone(phase === 'docked')}
+        />
+      )}
 
       <motion.main
         initial={{ opacity: 1 }}
         animate={{ opacity: 1 }}
         className="relative min-h-[100svh] w-full"
       >
-      {/* Persistent Editorial Header on all inner routes (/album, /about, /signatures, /menu, /courtyard, /visit) */}
-      {!isHome && (
+      {/* Persistent Editorial Header on all inner routes except /pay */}
+      {!isHome && !isPayPage && (
         <PageHeader
           onOpenVisitModal={() => setOrderDrink(activeDrink)}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
@@ -659,7 +667,7 @@ export default function App() {
 
       {/* Floating Top-Right 3-Bars Menu Trigger (replaces sticky nav bar once scrolled) */}
       <AnimatePresence>
-        {((isHome && !heroInView) || (!isHome && scrolledPastHeader)) && !mobileMenuOpen && (
+        {!isPayPage && ((isHome && !heroInView) || (!isHome && scrolledPastHeader)) && !mobileMenuOpen && (
           <motion.button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
@@ -678,13 +686,13 @@ export default function App() {
 
       {/* ===================== MULTI-PAGE ROUTES ===================== */}
       <motion.div
-        initial={{ scale: 1.035, filter: 'blur(10px)' }}
+        initial={isPayPage ? false : { scale: 1.035, filter: 'blur(10px)' }}
         animate={
-          introDone
+          isPayPage || introDone
             ? { scale: 1, filter: 'blur(0px)' }
             : { scale: 1.035, filter: 'blur(10px)' }
         }
-        transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: isPayPage ? 0 : 1.25, ease: [0.22, 1, 0.36, 1] }}
       >
         <Routes>
         <Route
@@ -787,6 +795,14 @@ export default function App() {
             </Suspense>
           }
         />
+        <Route
+          path="/pay"
+          element={
+            <Suspense fallback={null}>
+              <ReviewAndPayPage />
+            </Suspense>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </motion.div>
@@ -878,8 +894,8 @@ export default function App() {
         <OrderModal drink={orderDrink} onClose={() => setOrderDrink(null)} />
       </Suspense>
 
-      {/* Sticky Bottom-Right WhatsApp, Phone & Instagram Dock */}
-      <FloatingContactDock />
+      {/* Sticky Bottom-Right WhatsApp, Phone & Instagram Dock (hidden on /pay for clean mobile checkout) */}
+      {!isPayPage && <FloatingContactDock />}
       </motion.main>
     </>
   );

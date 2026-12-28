@@ -25,15 +25,15 @@ const PHOTOS: Record<string, AlbumPhoto> = {
     story:
       'Flaky golden pastry pockets stuffed with spiced shredded chicken and curry leaves, served warm with our creamy house chili dip.',
   },
-  ravioli: {
-    id: 'ravioli',
-    title: 'Handcrafted European Ravioli',
-    course: 'Artisan Pasta',
-    price: 299,
-    image: '/assets/dishes/ravioli.jpg',
-    alt: 'Handcrafted European ravioli parcels with tomato reduction and pomegranate',
+  putharekula: {
+    id: 'putharekula-ice-cream',
+    title: 'Putharekula Ice Cream (2 Nos)',
+    course: 'Local Classic',
+    price: 159,
+    image: '/assets/dishes/signatures/10_Putharekula_Ice_Cream.png',
+    alt: 'Crisp Andhra paper-sweet Putharekula wrapped around creamy ice cream',
     story:
-      'Rolled and sealed by hand each morning, finished in roasted tomato reduction with bright ruby pomegranate.',
+      'Delicate, crisp Andhra paper-sweet layered with jaggery, nuts, and creamy chilled ice cream — a beloved Macha’s signature.',
   },
   mocha: {
     id: 'mocha',
@@ -377,7 +377,7 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
                 </button>
               </div>
 
-              {/* COL 5: European Craft — Wide top Alfredo + Bottom Ravioli & Story */}
+              {/* COL 5: Craft & Classics — Wide top Alfredo + Bottom Putharekula & Story */}
               <div className={`${colClass} gap-3`}>
                 <button
                   type="button"
@@ -398,26 +398,26 @@ export const KitchenAlbum: React.FC<KitchenAlbumProps> = ({ onVisitClick }) => {
                 <div className="flex min-h-0 flex-1 items-center gap-3">
                   <button
                     type="button"
-                    onClick={() => setSelectedPhoto(PHOTOS.ravioli)}
+                    onClick={() => setSelectedPhoto(PHOTOS.putharekula)}
                     className="album-print flex h-full w-[46%] flex-none cursor-pointer flex-col text-left transition-transform duration-300 hover:-translate-y-0.5"
                   >
                     <span className="album-pin" aria-hidden="true" />
-                    <div className="min-h-0 flex-1 overflow-hidden bg-[#DDD5C7]">
+                    <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-gradient-to-b from-[#EFE5D3] to-[#DFCEB2] p-2">
                       <img
                         ref={registerImg(7)}
-                        src={PHOTOS.ravioli.image}
-                        alt={PHOTOS.ravioli.alt}
-                        className="h-full w-full object-cover will-change-transform"
+                        src={PHOTOS.putharekula.image}
+                        alt={PHOTOS.putharekula.alt}
+                        className="h-full w-full object-contain drop-shadow-[0_10px_14px_rgba(44,27,16,0.22)] will-change-transform"
                       />
                     </div>
                   </button>
 
                   <div className="min-w-0 flex-1 pr-1">
                     <h3 className="font-serif-accent text-lg font-medium italic text-[#4A2E1B] lg:text-xl">
-                      European Craft
+                      Craft &amp; Classics
                     </h3>
                     <p className="mt-1 line-clamp-3 text-xs leading-[1.55] text-[#2C1B10]/75 lg:text-[13px] xl:line-clamp-none">
-                      Silky parmesan Alfredo pasta, handcrafted ravioli, and warm garlic bread —
+                      Silky parmesan Alfredo pasta, crisp Putharekula ice cream, and warm garlic bread —
                       made from scratch for unhurried dinners.
                     </p>
                   </div>
