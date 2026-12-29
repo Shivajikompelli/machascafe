@@ -22,7 +22,7 @@ import { FloatingContactDock } from './components/FloatingContactDock';
 import { IntroMascotExperience } from './components/IntroMascotExperience';
 import { APP_ROUTES, PageHeader } from './components/PageHeader';
 import { startScroll, resetScrollTop, pauseScroll, resumeScroll } from './lib/scroll-engine';
-import { useRouteSeo } from './lib/routeSeo';
+import { getRouteSeo, useRouteSeo } from './lib/routeSeo';
 
 const OrderModal = lazy(() =>
   import('./components/OrderModal').then((m) => ({ default: m.OrderModal })),
@@ -74,6 +74,7 @@ export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
   useRouteSeo(location.pathname);
+  const routeSeo = getRouteSeo(location.pathname);
   const isHome = location.pathname === '/';
   const isPayPage = location.pathname === '/pay';
 
@@ -700,6 +701,7 @@ export default function App() {
         }
         transition={{ duration: isPayPage ? 0 : 1.25, ease: [0.22, 1, 0.36, 1] }}
       >
+        {!isHome && !isPayPage && <h1 className="sr-only">{routeSeo.h1}</h1>}
         <Routes>
         <Route
           path="/"
