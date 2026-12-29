@@ -25,9 +25,12 @@
     <meta name="theme-color" content="#4A2E1B" />
     <link rel="canonical" href="https://www.machascoffeeandkitchen.in/" />
 
-    <!-- Favicon & App Icons -->
-    <link rel="icon" type="image/png" href="/assets/logo.png" />
-    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <!-- Favicon & App Icons (1:1 square multiples of 48px for Google Search) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- Open Graph / WhatsApp & Social Share Preview -->
     <meta property="og:type" content="website" />
@@ -76,6 +79,7 @@
         "@type": ["Restaurant", "CafeOrCoffeeShop"],
         "name": "Macha's Coffee & Kitchen",
         "url": "https://www.machascoffeeandkitchen.in",
+        "logo": "https://www.machascoffeeandkitchen.in/favicon-192x192.png",
         "alternateName": [
           "Machas Cafe",
           "Macha's Cafe",
@@ -174,6 +178,61 @@
       }
     </script>
 
+    <!-- Structured Data (Site Name & Sitelinks Navigation) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Macha's Coffee & Kitchen",
+            "alternateName": ["Machas Cafe", "Machas Restaurant"],
+            "url": "https://www.machascoffeeandkitchen.in/"
+          },
+          {
+            "@type": "ItemList",
+            "itemListElement": [
+              {
+                "@type": "SiteNavigationElement",
+                "position": 1,
+                "name": "Full Menu",
+                "description": "Filter coffee, cold brews, mocktails, Hyderabadi biryanis, pastas, starters & desserts.",
+                "url": "https://www.machascoffeeandkitchen.in/menu"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 2,
+                "name": "About Us",
+                "description": "Our story, open-air bamboo courtyard café & family kitchen near LB Nagar & Sagar Ring Road.",
+                "url": "https://www.machascoffeeandkitchen.in/about"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 3,
+                "name": "Enquiry Form & Visit Us",
+                "description": "Send an enquiry, directions beside Star Zudio, Sagar Ring Road, phone & opening hours (11 AM – 11 PM).",
+                "url": "https://www.machascoffeeandkitchen.in/visit"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 4,
+                "name": "Party Venue & Event Booking",
+                "description": "Book for birthday parties, family gatherings, corporate events & laptop-friendly café workspace.",
+                "url": "https://www.machascoffeeandkitchen.in/booking"
+              },
+              {
+                "@type": "SiteNavigationElement",
+                "position": 5,
+                "name": "Signature Dishes",
+                "description": "Alfredo Pasta, Banglo Chicken Pockets, Macha's Special Biryani, Lychee Rose & Putharekula Ice Cream.",
+                "url": "https://www.machascoffeeandkitchen.in/signatures"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -207,12 +266,13 @@
           desserts, party venue, corporate events &amp; café workspace.
         </p>
         <nav aria-label="Primary">
-          <a href="/signatures">Signature Dishes</a>
           <a href="/menu">Full Menu</a>
+          <a href="/about">About Us</a>
+          <a href="/visit">Enquiry Form &amp; Visit Us</a>
           <a href="/booking">Party Venue &amp; Booking</a>
+          <a href="/signatures">Signature Dishes</a>
           <a href="/courtyard">The Courtyard</a>
           <a href="/reviews">Guest Reviews</a>
-          <a href="/visit">Visit &amp; Contact</a>
         </nav>
       </main>
     </div>
